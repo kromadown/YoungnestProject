@@ -5,6 +5,7 @@ using Phone.Messages;
 using Phone.Objectives;
 using Player;
 using Room.Interaction;
+using Room.Movement;
 using Room.Rendering;
 using UnityEngine;
 
@@ -38,8 +39,17 @@ namespace Story
         [SerializeField] private SpriteRenderer doorRenderer;
         [SerializeField] private Sprite doorOpenSprite;
         [SerializeField, Min(0.1f)] private float knockFocusSize = 3f;
+        [Tooltip("Optional: when empty, the room's Friend (the object with FriendAppearance) is used.")]
         [SerializeField] private GameObject friend;
         [SerializeField] private DialogueData friendArrives;
+        [Tooltip("Where the player walks after the friend comes in. Same numbers as the Player's Position " +
+                 "in the inspector (measured from the room, not the scene).")]
+        [SerializeField] private Vector2 playerTablePosition = new(1f, -1.05f);
+        [Tooltip("Where the friend walks after coming in. Same numbers as the Friend's Position in the " +
+                 "inspector (measured from the room, not the scene).")]
+        [SerializeField] private Vector2 friendTablePosition = new(-0.4f, -1.7f);
+        [Tooltip("Gives up waiting for the walk to the table after this many seconds.")]
+        [SerializeField, Min(1f)] private float maxWalkSeconds = 10f;
 
         [Header("1.3 The Vlog Camera Turns On")]
         [SerializeField] private DialogueData lookForCamera;
@@ -79,9 +89,22 @@ namespace Story
         private bool _momMessageSent;
         private bool _claimDone;
         private Sprite _doorClosedSprite;
+        private PlayerMover _playerMover;
+        private PlayerMover _friendMover;
 
         private void Start()
         {
+            // The room prefab has a hidden Friend dressed as the character the player didn't pick.
+            if (friend == null)
+            {
+                var found = FindFirstObjectByType<FriendAppearance>(FindObjectsInactive.Include);
+                if (found != null) friend = found.gameObject;
+            }
+
+            var player = FindFirstObjectByType<PlayerAppearance>();
+            if (player != null) _playerMover = player.GetComponent<PlayerMover>();
+            if (friend != null) _friendMover = friend.GetComponent<PlayerMover>();
+
             StartCoroutine(Run());
         }
 
@@ -136,7 +159,11 @@ namespace Story
                 doorRenderer.sprite = doorOpenSprite;
             }
             if (friend != null) friend.SetActive(true);
+            // The player has walked up to the door: turn to the friend standing in it.
+            if (_playerMover != null && friend != null) _playerMover.FaceTowards(friend.transform.position);
             yield return Play(friendArrives);
+
+            yield return WalkToTable();
 
             yield return Play(lookForCamera);
             
@@ -314,6 +341,35 @@ namespace Story
             bool done = false;
             router.Play(dialogue, () => done = true, contact);
             yield return new WaitUntil(() => done);
+        }
+
+        // After the friend comes in, both walk over to the table, then turn to each other.
+        private IEnumerator WalkToTable()
+        {
+            if (_playerMover != null) _playerMover.MoveTo(InRoom(_playerMover, playerTablePosition));
+            if (_friendMover != null && friend.activeInHierarchy)
+                _friendMover.MoveTo(InRoom(_friendMover, friendTablePosition));
+
+            var elapsed = 0f;
+            while (elapsed < maxWalkSeconds &&
+                   ((_playerMover != null && _playerMover.IsMoving) || (_friendMover != null && _friendMover.IsMoving)))
+            {
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            if (_playerMover != null && _friendMover != null)
+            {
+                _playerMover.FaceTowards(_friendMover.transform.position);
+                _friendMover.FaceTowards(_playerMover.transform.position);
+            }
+        }
+
+        // The room can be moved in the scene, so turn a position inside the room into a scene position.
+        private static Vector3 InRoom(PlayerMover mover, Vector2 roomPosition)
+        {
+            var room = mover.transform.parent;
+            return room != null ? room.TransformPoint(roomPosition) : (Vector3)roomPosition;
         }
 
         private static IEnumerator WaitForClick(Interactable target)
