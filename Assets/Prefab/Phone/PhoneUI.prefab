@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 7155824628269442545}
   - component: {fileID: 2892433958259341229}
   - component: {fileID: 6943317803083439798}
+  - component: {fileID: 3355737169283324960}
   m_Layer: 5
   m_Name: PhoneUI
   m_TagString: Untagged
@@ -147,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dcf6e6ddb79b2d419bc1ec7d4c5a402, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.PhoneUIController
-  previewMobileInEditor: 0
+  previewMobileInEditor: 1
 --- !u!114 &6943317803083439798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -161,3 +162,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.Messages.PhoneDialogueController
   messageManager: {fileID: 0}
+--- !u!114 &3355737169283324960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4843985660080331436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f47cc918d681d848af5d5d5d3a20731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Phone.InsuranceApp.PhoneInsuranceUI
+  idleButtonText: Upload details
+  submittedButtonText: Submitted
+  idleStatusText: No details requested
+  pendingUploadStatusText: Details required
+  submittedStatusText: Details submitted

@@ -47,18 +47,7 @@ namespace Phone.Messages
         
         private bool TryAssignReferences()
         {
-            var root = GetComponent<UIDocument>().rootVisualElement;
-            
-            _messagesScreen = root.Q<VisualElement>("MessagesScreen");
-            _replyArea = root.Q<VisualElement>("ReplyArea");
-            
-            _headerTitle = root.Q<Label>("MessagesHeaderTitle");
-
-            _contactsList = root.Q<ScrollView>("ContactsList");
-            _conversationList = root.Q<ScrollView>("ConversationList");
-            _replyList = root.Q<ScrollView>("ReplyList");
-            
-            _homeUnreadBadge = root.Q<Label>("HomeUnreadBadge");
+            AssignUIElements();
             
             if (messageManager == null ||
                 contactRowTemplate == null ||
@@ -77,6 +66,22 @@ namespace Phone.Messages
             }
             
             return true;
+        }
+
+        private void AssignUIElements()
+        {
+            var root = GetComponent<UIDocument>().rootVisualElement;
+            
+            _messagesScreen = root.Q<VisualElement>("MessagesScreen");
+            _replyArea = root.Q<VisualElement>("ReplyArea");
+            
+            _headerTitle = root.Q<Label>("MessagesHeaderTitle");
+
+            _contactsList = root.Q<ScrollView>("ContactsList");
+            _conversationList = root.Q<ScrollView>("ConversationList");
+            _replyList = root.Q<ScrollView>("ReplyList");
+            
+            _homeUnreadBadge = root.Q<Label>("HomeUnreadBadge");
         }
 
         private void SubscribeEvents()
