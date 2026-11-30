@@ -329,8 +329,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4843985660080331436, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1551853167}
   m_SourcePrefab: {fileID: 100100000, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
+--- !u!1 &358873514 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4843985660080331436, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
+  m_PrefabInstance: {fileID: 358873513}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &390918481
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -881,7 +889,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2892433958259341229, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
   m_PrefabInstance: {fileID: 358873513}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 358873514}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2dcf6e6ddb79b2d419bc1ec7d4c5a402, type: 3}
@@ -892,12 +900,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6943317803083439798, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
   m_PrefabInstance: {fileID: 358873513}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 358873514}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc46c9348ba8f6c44acc3ad74bdc60cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.Messages.PhoneDialogueController
+--- !u!114 &1551853167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 358873514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f47cc918d681d848af5d5d5d3a20731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Phone.InsuranceApp.PhoneInsuranceUI
+  idleButtonText: Upload details
+  submittedButtonText: Submitted
+  idleStatusText: No details requested
+  pendingUploadStatusText: Details required
+  submittedStatusText: Details submitted
 --- !u!114 &1591322234 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2821836483937604781, guid: 5851acc2cb5cb3a4e8fbc1545b2cf1b5, type: 3}
@@ -1074,6 +1099,9 @@ MonoBehaviour:
   knockFocusSize: 3
   friend: {fileID: 0}
   friendArrives: {fileID: 11400000, guid: d452db78ef4bb484a9200ed1b84c5866, type: 2}
+  playerTablePosition: {x: 1, y: -1.05}
+  friendTablePosition: {x: -0.4, y: -1.7}
+  maxWalkSeconds: 10
   lookForCamera: {fileID: 0}
   vlogCamera: {fileID: 0}
   recordingText: It's still recording.
@@ -1089,13 +1117,16 @@ MonoBehaviour:
   uninsuredOutcome: {fileID: 11400000, guid: dc81a5bb9b8b54e40825b9cc7b8024b0, type: 2}
   laptopRepairCost: 12000
   friendCompensation: 1500
-  waitForInsuranceClaim: 0
+  waitForInsuranceClaim: 1
   friendLeavesCue: friend_leaves
   insuredEnding: {fileID: 11400000, guid: bc1485eab507155449a73f5bb28f2856, type: 2}
   uninsuredEnding: {fileID: 11400000, guid: 9d529878650c4014a955397cbfe7ebe5, type: 2}
+  insuranceUI: {fileID: 1551853167}
+  phoneUIController: {fileID: 1551853159}
   objectiveManager: {fileID: 1595425217}
   readTextObjective: {fileID: 11400000, guid: 5fa4a263bc61cc24f9fe9b98f7594141, type: 2}
   insuranceObjective: {fileID: 11400000, guid: a86895f980834f444b7356fcd8dff661, type: 2}
+  insuranceUploadObjective: {fileID: 11400000, guid: b768f4755e0dce840b45a9604836249e, type: 2}
   doorObjective: {fileID: 11400000, guid: ccbaf0dcacbcf3145968075761321b9b, type: 2}
   cameraObjective: {fileID: 0}
 --- !u!212 &1900000014 stripped

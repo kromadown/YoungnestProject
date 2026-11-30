@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Globalization;
 using Dialogue;
+using Phone;
+using Phone.InsuranceApp;
 using Phone.Messages;
 using Phone.Objectives;
 using Player;
@@ -76,11 +78,16 @@ namespace Story
         [Header("1.5 The Reveal")]
         [SerializeField] private DialogueData insuredEnding;
         [SerializeField] private DialogueData uninsuredEnding;
+
+        [Header("Insurance")] 
+        [SerializeField] private PhoneInsuranceUI insuranceUI;
+        [SerializeField] private PhoneUIController phoneUIController;
         
         [Header("Notes App Objectives")]
         [SerializeField] private ObjectiveManager objectiveManager;
         [SerializeField] private ObjectiveData readTextObjective;
         [SerializeField] private ObjectiveData insuranceObjective;
+        [SerializeField] private ObjectiveData insuranceUploadObjective;
         [SerializeField] private ObjectiveData doorObjective;
         [SerializeField] private ObjectiveData cameraObjective;
         
@@ -187,7 +194,19 @@ namespace Story
             DialogueManager.CueFired += OnCue;
             yield return Play(_insured ? insuredOutcome : uninsuredOutcome);
             DialogueManager.CueFired -= OnCue;
-            if (_insured && waitForInsuranceClaim) yield return new WaitUntil(() => _claimDone);
+            if (_insured && waitForInsuranceClaim)
+            {
+                if (insuranceUI == null || 
+                    !insuranceUI.isActiveAndEnabled || 
+                    phoneUIController == null ||
+                    !phoneUIController.isActiveAndEnabled)
+                {
+                    Debug.LogError("Insurance claim setup is incomplete", this);
+                    yield break;
+                }
+
+                yield return WaitForInsuranceUpload();
+            }
             if (!_insured) PayForLaptop();
             yield return Play(_insured ? insuredEnding : uninsuredEnding);
 
@@ -400,6 +419,19 @@ namespace Story
             if (objectiveManager == null || objective == null) return;
 
             objectiveManager.CompleteObjective(objective);
+        }
+
+        private IEnumerator WaitForInsuranceUpload()
+        {
+            ActivateObjective(insuranceUploadObjective);
+            
+            insuranceUI.RequestUpload();
+
+            yield return new WaitUntil(() => insuranceUI.IsSubmitted);
+            
+            CompleteObjective(insuranceUploadObjective);
+            
+            phoneUIController.CloseForRoomDialogue();
         }
     }
 }
