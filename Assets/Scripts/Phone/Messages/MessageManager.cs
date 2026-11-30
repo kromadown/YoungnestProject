@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Dialogue;
 using UnityEngine;
 
@@ -60,6 +61,8 @@ namespace Phone.Messages
 
         private IEnumerator DeliverMessages(PhoneMessageSequence sequence)
         {
+            var sender = sequence.Sender;
+            
             foreach (var message in sequence.Messages)
             {
                 if (message == null || string.IsNullOrWhiteSpace(message.text))
@@ -70,54 +73,54 @@ namespace Phone.Messages
                 
                 if (message.delayBeforeMessage > 0)
                 {
-                    StartTyping(sequence.Sender);
+                    StartTyping(sender);
                     
                     yield return new WaitForSeconds(message.delayBeforeMessage);
                     
-                    StopTyping(sequence.Sender);
+                    StopTyping(sender);
                 }
             
-                ReceiveMessage(sequence.Sender, message.text);
+                ReceiveMessage(sender, message.text);
             }
-
-            if (sequence.FollowUpDialogue != null)
+            
+            PlayFollowUpDialogue(sequence);
+        }
+        
+        private void PlayFollowUpDialogue(PhoneMessageSequence sequence)
+        {
+            if (sequence.FollowUpDialogue == null) return;
+            
+            var router = DialogueRouter.Instance;
+            if (router == null)
             {
-                var router = DialogueRouter.Instance;
-                if (router == null)
-                {
-                    Debug.LogWarning("DialogueRouter is missing!", this);
-                    yield break;
-                }
-                
-                router.Play(sequence.FollowUpDialogue, contact: sequence.Sender);
+                Debug.LogWarning("DialogueRouter is missing!", this);
+                return;
             }
+            
+            router.Play(sequence.FollowUpDialogue, contact: sequence.Sender);
         }
 
         public void ReceiveMessage(PhoneContact sender, string text)
         {
-            if (sender == null || string.IsNullOrWhiteSpace(text))
+            if (TryAddMessage(sender, text, false))
             {
-                Debug.LogWarning("Received message is invalid.", this);
-                return;
+                MessageReceived?.Invoke(sender);
             }
-            
-            AddMessage(sender, text, false);
-            MessageReceived?.Invoke(sender);
         }
 
         public void SendMessage(PhoneContact recipient, string text)
         {
-            if (recipient == null || string.IsNullOrWhiteSpace(text))
+            TryAddMessage(recipient, text, true);
+        }
+
+        private bool TryAddMessage(PhoneContact contact, string text, bool isFromPlayer)
+        {
+            if (contact == null || string.IsNullOrWhiteSpace(text))
             {
-                Debug.LogWarning("Message is invalid.", this);
-                return;
+                Debug.LogWarning("Invalid message", this);
+                return false;
             }
             
-            AddMessage(recipient, text, true);
-        }
-        
-        private void AddMessage(PhoneContact contact, string text, bool isFromPlayer)
-        {
             if (!_conversations.TryGetValue(contact, out var messages))
             {
                 messages = new List<PhoneMessage>();
@@ -130,16 +133,16 @@ namespace Phone.Messages
             _contacts.Insert(0, contact);
             
             ConversationChanged?.Invoke(contact);
+
+            return true;
         }
         
         public IReadOnlyList<PhoneMessage> GetConversation(PhoneContact contact)
         {
-            if (_conversations.TryGetValue(contact, out var messages))
-            {
-                return messages;
-            }
-        
-            return Array.Empty<PhoneMessage>();
+            return contact != null &&
+                   _conversations.TryGetValue(contact, out var messages)
+                ? messages
+                : Array.Empty<PhoneMessage>();
         }
 
         public void MarkAsRead(PhoneContact contact)
@@ -154,17 +157,8 @@ namespace Phone.Messages
 
         public int GetUnreadCount(PhoneContact contact)
         {
-            var count = 0;
-
-            foreach (var message in GetConversation(contact))
-            {
-                if (!message.IsFromPlayer && !message.IsRead)
-                {
-                    count++;
-                }
-            }
-        
-            return count;
+            return GetConversation(contact)
+                .Count(message => !message.IsFromPlayer && !message.IsRead);
         }
 
         public bool IsTyping(PhoneContact contact)

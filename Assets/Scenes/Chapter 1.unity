@@ -266,10 +266,6 @@ PrefabInstance:
       propertyPath: messageManager
       value: 
       objectReference: {fileID: 1591322234}
-    - target: {fileID: 2892433958259341229, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
-      propertyPath: previewMobileInEditor
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4830273464749404032, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
       propertyPath: cameraDetector
       value: 
@@ -329,16 +325,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4843985660080331436, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1551853167}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
---- !u!1 &358873514 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4843985660080331436, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
-  m_PrefabInstance: {fileID: 358873513}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &390918481
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -889,7 +877,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2892433958259341229, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
   m_PrefabInstance: {fileID: 358873513}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 358873514}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2dcf6e6ddb79b2d419bc1ec7d4c5a402, type: 3}
@@ -900,29 +888,23 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6943317803083439798, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
   m_PrefabInstance: {fileID: 358873513}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 358873514}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cc46c9348ba8f6c44acc3ad74bdc60cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.Messages.PhoneDialogueController
---- !u!114 &1551853167
+--- !u!114 &1551853167 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3355737169283324960, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
+  m_PrefabInstance: {fileID: 358873513}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 358873514}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f47cc918d681d848af5d5d5d3a20731, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.InsuranceApp.PhoneInsuranceUI
-  idleButtonText: Upload details
-  submittedButtonText: Submitted
-  idleStatusText: No details requested
-  pendingUploadStatusText: Details required
-  submittedStatusText: Details submitted
 --- !u!114 &1591322234 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2821836483937604781, guid: 5851acc2cb5cb3a4e8fbc1545b2cf1b5, type: 3}
