@@ -313,3 +313,14 @@
     scale: 0.95 0.95;
     translate: 0 1px;
 }
+
+.financial-row {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.value-container {
+    flex-grow: 1;
+    align-items: flex-end;
+    justify-content: center;
+}

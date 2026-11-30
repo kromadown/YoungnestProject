@@ -173,43 +173,6 @@ namespace Phone.Messages
                 {
                     _contactsList.contentContainer.Add(CreateContactRow(contact));
                 }
-
-                foreach (var contact in messageManager.Contacts)
-                {
-                    var row = contactRowTemplate.Instantiate();
-                    
-                    var button = row.Q<Button>("ContactButton");
-                    
-                    var name = row.Q<Label>("ContactName");
-                    
-                    var avatarInitial = row.Q<Label>("AvatarInitial");
-                    avatarInitial.text = string.IsNullOrWhiteSpace(contact.DisplayName)
-                        ? "?" : contact.DisplayName.Substring(0, 1).ToUpperInvariant();
-                    
-                    var preview = row.Q<Label>("ContactPreview");
-                    var unreadLabel = row.Q<Label>("UnreadCount");
-
-                    var messages = messageManager.GetConversation(contact);
-                    var unread = messageManager.GetUnreadCount(contact);
-                    
-                    name.text = contact.DisplayName;
-
-                    if (messageManager.IsTyping(contact))
-                    {
-                        preview.text = "Typing...";
-                    }
-                    else
-                    {
-                        preview.text = messages.Count > 0 ? messages[^1].Text : string.Empty;
-                    }
-
-                    unreadLabel.text = unread.ToString();
-                    unreadLabel.style.display = unread > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-                    
-                    button.clicked += () => ShowConversation(contact);
-                    
-                    _contactsList.contentContainer.Add(row);
-                }
             }
             
             private VisualElement CreateContactRow(PhoneContact contact)
