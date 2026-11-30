@@ -26,7 +26,10 @@ namespace Phone.Messages
         [SerializeField] private PhoneMessageSequence testSequenceOnStart;
 
         private readonly Dictionary<PhoneContact, List<PhoneMessage>> _conversations = new ();
+        private readonly Dictionary<PhoneContact, int> _typingContacts = new();
+        
         private readonly List<PhoneContact> _contacts = new ();
+        
         private readonly HashSet<PhoneMessageSequence> _startedSequences = new ();
     
         public event Action<PhoneContact> MessageReceived;
@@ -59,9 +62,19 @@ namespace Phone.Messages
         {
             foreach (var message in sequence.Messages)
             {
+                if (message == null || string.IsNullOrWhiteSpace(message.text))
+                {
+                    Debug.LogWarning("Invalid message in sequence.", this);
+                    continue;
+                }
+                
                 if (message.delayBeforeMessage > 0)
                 {
+                    StartTyping(sequence.Sender);
+                    
                     yield return new WaitForSeconds(message.delayBeforeMessage);
+                    
+                    StopTyping(sequence.Sender);
                 }
             
                 ReceiveMessage(sequence.Sender, message.text);
@@ -152,6 +165,39 @@ namespace Phone.Messages
             }
         
             return count;
+        }
+
+        public bool IsTyping(PhoneContact contact)
+        {
+            return contact != null && _typingContacts.ContainsKey(contact);
+        }
+
+        private void StartTyping(PhoneContact contact)
+        {
+            _typingContacts.TryGetValue(contact, out var count);
+            
+            _typingContacts[contact] = count + 1;
+
+            if (!_contacts.Contains(contact))
+            {
+                _contacts.Insert(0, contact);
+            }
+            
+            ConversationChanged?.Invoke(contact);
+        }
+
+        private void StopTyping(PhoneContact contact)
+        {
+            if (!_typingContacts.TryGetValue(contact, out var count)) return;
+
+            if (count <= 1)
+            {
+                _typingContacts.Remove(contact);
+            }
+            else
+            {
+                _typingContacts[contact] = count - 1;
+            }
         }
     }
 }

@@ -166,7 +166,14 @@ namespace Phone.Messages
                 
                 name.text = contact.DisplayName;
 
-                preview.text = messages.Count > 0 ? messages[^1].Text : "";
+                if (messageManager.IsTyping(contact))
+                {
+                    preview.text = "Typing...";
+                }
+                else
+                {
+                    preview.text = messages.Count > 0 ? messages[^1].Text : string.Empty;
+                }
 
                 unreadLabel.text = unread.ToString();
                 unreadLabel.style.display = unread > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -203,15 +210,18 @@ namespace Phone.Messages
             
             foreach (var message in messageManager.GetConversation(_currentContact))
             {
-                var bubble = messageBubbleTemplate.Instantiate();
-                
-                var messageRow = bubble.Q<VisualElement>("MessageRow");
-                messageRow.EnableInClassList("outgoing-message", message.IsFromPlayer);
-                
-                bubble.Q<Label>("MessageText").text = message.Text;
-                
+                var bubble = CreateMessageBubble(message.Text, message.IsFromPlayer);
                 _conversationList.contentContainer.Add(bubble);
                 lastBubble = bubble;
+            }
+
+            if (messageManager.IsTyping(_currentContact))
+            {
+                var typingBubble = CreateMessageBubble("...", false);
+                
+                _conversationList.contentContainer.Add(typingBubble);
+
+                lastBubble = typingBubble;
             }
 
             if (lastBubble == null) return;
@@ -224,6 +234,17 @@ namespace Phone.Messages
                     _conversationList.ScrollTo(target);
                 }
             });
+        }
+        
+        private VisualElement CreateMessageBubble(string text, bool isFromPlayer)
+        {
+            var bubble = messageBubbleTemplate.Instantiate();
+            var messageRow = bubble.Q<VisualElement>("MessageRow");
+            
+            messageRow.EnableInClassList("outgoing-message", isFromPlayer);
+            bubble.Q<Label>("MessageText").text = text;
+            
+            return bubble;
         }
         
         private void OnConversationChanged(PhoneContact sender)
