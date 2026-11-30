@@ -86,7 +86,7 @@
     background-color: rgb(255, 252, 248);
     border-radius: 30px;
     padding: 18px;
-    background-image: url("project://database/Assets/ArtAsset/RoomAsset/Small%20Component/Dophine.png?fileID=2800000&guid=be0e29115c8205e47a4db85ebf833d4d&type=3#Dophine");
+    background-image: none;
     background-size: cover;
 }
 
@@ -257,7 +257,6 @@
     min-height: 0;
 }
 
-.mobile-layout #ConversationList,
 .mobile-layout #ConversationList {
     flex-grow: 1;
     min-height: 0;
@@ -297,18 +296,6 @@
     scale: 1.05 1.05;
 }
 
-.mobile-layout #ConversationList,
-.mobile-layout #ConversationList {
-}
-
-.mobile-layout #ConversationList,
-.mobile-layout #ConversationList {
-}
-
-.mobile-layout #ConversationList,
-.mobile-layout #ConversationList {
-}
-
 .app-button:active {
     scale: 0.95 0.95;
     translate: 0 1px;
@@ -317,10 +304,106 @@
 .financial-row {
     flex-direction: row;
     justify-content: space-between;
+    flex-shrink: 0;
+    min-height: 90px;
+    margin-bottom: 15px;
 }
 
 .value-container {
     flex-grow: 1;
     align-items: flex-end;
     justify-content: center;
+}
+
+.insurance-requirement {
+    min-height: 65px;
+    flex-shrink: 0;
+    margin-bottom: 10px;
+    background-color: rgb(227, 236, 243);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    font-size: 25px;
+    color: rgb(47, 72, 88);
+    padding-top: 10px;
+    padding-right: 10px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+}
+
+.insurance-requirement:disabled {
+    color: rgb(47, 72, 88);
+    opacity: 1;
+}
+
+.insurance-requirement .unity-toggle__input {
+    align-items: center;
+}
+
+.insurance-requirement .unity-toggle__text {
+    color: rgb(47, 72, 88);
+    min-width: 0;
+    flex-shrink: 1;
+}
+
+.insurance-requirement .unity-toggle__checkmark {
+    width: 30px;
+    height: 30px;
+    margin-right: 10px;
+}
+
+.financial-symbol {
+    font-size: 50px;
+    -unity-font-style: bold;
+    width: 50px;
+    height: auto;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.financial-value {
+    width: auto;
+    -unity-font-style: normal;
+    -unity-text-align: middle-right;
+    font-size: 35px;
+}
+
+.financial-description {
+    font-size: 20px;
+    -unity-text-align: middle-right;
+}
+
+.insurance-button {
+    min-height: 65px;
+    width: 80%;
+    align-self: center;
+    flex-shrink: 0;
+    color: rgb(255, 252, 248);
+    background-color: rgb(47, 72, 88);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+    font-size: 25px;
+    -unity-font-style: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.insurance-button:hover {
+    background-color: rgb(65, 94, 112);
+}
+
+.insurance-button:active {
+    scale: 0.95 0.95;
+}
+
+.insurance-button:disabled {
+    background-color: rgb(220, 220, 217);
+    color: rgb(110, 110, 110);
+}
+
+.insurance-requirement:checked {
+    background-color: rgb(222, 239, 222);
 }

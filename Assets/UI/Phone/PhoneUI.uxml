@@ -2,13 +2,13 @@
     <Style src="project://database/Assets/UI/Phone/PhoneUI.uss?fileID=7433441132597879392&amp;guid=7cd436e2d6af42b44a904f3fb9ea8ccd&amp;type=3#PhoneUI"/>
     <ui:VisualElement name="PhoneOverlay" picking-mode="Ignore" style="flex-grow: 1; width: 100%; height: 100%; flex-direction: row; font-size: 26px; -unity-font-style: bold;">
         <ui:VisualElement name="PhoneFrame" style="background-color: rgb(47, 72, 88);">
-            <ui:VisualElement name="PhoneScreen" style="background-image: url(&quot;project://database/Assets/ArtAsset/RoomAsset/Small%20Component/Dophine.png?fileID=2800000&amp;guid=be0e29115c8205e47a4db85ebf833d4d&amp;type=3#Dophine&quot;); background-size: 90% 50%;">
+            <ui:VisualElement name="PhoneScreen" style="background-image: none; background-size: 90% 50%;">
                 <ui:VisualElement name="Statusbar" style="flex-grow: 0; flex-direction: row; justify-content: space-between; color: rgb(47, 72, 88);">
                     <ui:Label text="4:20&#10;" name="Time" class="status-label"/>
                     <ui:Label text="67%" name="Battery" class="status-label"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="ScreenArea" style="flex-grow: 1; width: 100%; min-height: 0;">
-                    <ui:VisualElement name="HomeScreen" class="phone-screen" style="display: flex;">
+                    <ui:VisualElement name="HomeScreen" class="phone-screen" style="display: flex; background-image: url(&quot;project://database/Assets/ArtAsset/RoomAsset/Small%20Component/Dophine.png?fileID=2800000&amp;guid=be0e29115c8205e47a4db85ebf833d4d&amp;type=3#Dophine&quot;); background-size: 90% 50%;">
                         <ui:Label text="Home" name="HomeTitle" class="status-label" style="font-size: 32px; color: rgb(47, 72, 88);"/>
                         <ui:Label text="Apps" name="AppsTitle" style="font-size: 25px; padding-top: 0; padding-right: 0; padding-bottom: 22px; padding-left: 0; -unity-text-align: upper-left; align-content: flex-start; justify-content: flex-start; align-items: stretch; min-height: 35px; color: rgb(47, 72, 88);"/>
                         <ui:VisualElement name="AppsGrid" style="width: 100%; color: rgb(47, 72, 88);">
@@ -69,43 +69,46 @@
                         </ui:Image>
                         <ui:Button text="" name="CameraShutterButton" parse-escape-sequences="false" icon-image="project://database/Resources/unity_builtin_extra?fileID=10912&amp;guid=0000000000000000f000000000000000&amp;type=0#Knob" style="background-color: rgba(188, 188, 188, 0); flex-grow: 0; min-width: auto; background-size: 100% 100%; height: 80px;"/>
                     </ui:VisualElement>
-                    <ui:VisualElement name="InsuranceScreen" class="phone-screen" style="flex-grow: 1; display: none; height: 100%;">
-                        <ui:Label text="Insurance" name="InsuranceTitle"/>
+                    <ui:VisualElement name="InsuranceScreen" class="phone-screen" style="flex-grow: 1; display: none; height: auto; padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; color: rgb(47, 72, 88); -unity-font-style: normal;">
+                        <ui:Label text="Insurance" name="InsuranceTitle" style="font-size: 30px; -unity-font-style: bold; margin-bottom: 15px;"/>
                         <ui:VisualElement name="InsuranceClaimContent" style="flex-grow: 1; justify-content: space-between;">
-                            <ui:Label text="[Status]" name="InsuranceStatus"/>
-                            <ui:VisualElement name="InsuranceRequirements" style="flex-grow: 1; width: 100%;">
-                                <ui:Toggle label="Photo of the item" name="PhotoRequirement"/>
-                                <ui:Toggle label="Receipt information" name="ReceiptRequirement" text=""/>
-                                <ui:Toggle label="Details of the accident" name="AccidentRequirement"/>
+                            <ui:Label text="[Status]" name="InsuranceStatus" style="margin-bottom: 20px; font-size: 25px;"/>
+                            <ui:VisualElement name="InsuranceRequirements" style="flex-grow: 1; width: 100%; justify-content: center;">
+                                <ui:Toggle label="" name="PhotoRequirement" text="Photo of the item" class="insurance-requirement"/>
+                                <ui:Toggle label="" name="ReceiptRequirement" text="Receipt information" class="insurance-requirement"/>
+                                <ui:Toggle label="" name="AccidentRequirement" text="Details of the accident" class="insurance-requirement"/>
                             </ui:VisualElement>
-                            <ui:Button text="Upload Details" name="InsuranceUploadButton"/>
+                            <ui:Button text="Upload Details" name="InsuranceUploadButton" class="insurance-button"/>
                         </ui:VisualElement>
                         <ui:VisualElement name="InsuranceSummaryContent" style="flex-grow: 1; display: none; justify-content: space-between;">
-                            <ui:Label text="Summary of Income &amp; Expenses" name="SummaryTitle"/>
-                            <ui:VisualElement name="AssessedLossRow" class="financial-row" style="flex-grow: 1;">
-                                <ui:Label text="+" name="PlusSymbol"/>
-                                <ui:VisualElement name="AssessedLossContainer" class="value-container" style="flex-grow: 1;">
-                                    <ui:Label text="[Value]" name="AssessedLossValue"/>
-                                    <ui:Label text="Assessed Loss" name="AssessedLossDescription"/>
+                            <ui:Label text="Summary of Income &amp; Expenses" name="SummaryTitle" style="margin-bottom: 20px; font-size: 25px;"/>
+                            <ui:VisualElement name="FinancialBreakdown" style="flex-grow: 1; justify-content: center; width: 100%;">
+                                <ui:VisualElement name="AssessedLossRow" class="financial-row">
+                                    <ui:Label text="+" name="PlusSymbol" class="financial-symbol"/>
+                                    <ui:VisualElement name="AssessedLossContainer" class="value-container" style="flex-grow: 1;">
+                                        <ui:Label text="[Value]" name="AssessedLossValue" class="financial-value"/>
+                                        <ui:Label text="Assessed Loss" name="AssessedLossDescription" class="financial-description"/>
+                                    </ui:VisualElement>
                                 </ui:VisualElement>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="DeductibleRow" class="financial-row" style="flex-grow: 1;">
-                                <ui:Label text="-" name="MinusSymbol"/>
-                                <ui:VisualElement name="DeductibleContainer" class="value-container" style="flex-grow: 1;">
-                                    <ui:Label text="[Value]" name="DeductibleValue"/>
-                                    <ui:Label text="Deductible" name="DeductibleDescription"/>
+                                <ui:VisualElement name="DeductibleRow" class="financial-row">
+                                    <ui:Label text="-" name="MinusSymbol" class="financial-symbol"/>
+                                    <ui:VisualElement name="DeductibleContainer" class="value-container" style="flex-grow: 1;">
+                                        <ui:Label text="[Value]" name="DeductibleValue" class="financial-value"/>
+                                        <ui:Label text="Deductible" name="DeductibleDescription" class="financial-description"/>
+                                    </ui:VisualElement>
                                 </ui:VisualElement>
-                            </ui:VisualElement>
-                            <ui:VisualElement name="DepreciationRow" class="financial-row" style="flex-grow: 1;">
-                                <ui:Label text="-" name="MinusSymbol"/>
-                                <ui:VisualElement name="DepreciationContainer" class="value-container" style="flex-grow: 1;">
-                                    <ui:Label text="[Value]" name="DepreciationValue"/>
-                                    <ui:Label text="Deprectiation" name="DeprectiationDescription"/>
+                                <ui:VisualElement name="DepreciationRow" class="financial-row">
+                                    <ui:Label text="-" name="MinusSymbol" class="financial-symbol"/>
+                                    <ui:VisualElement name="DepreciationContainer" class="value-container" style="flex-grow: 1;">
+                                        <ui:Label text="[Value]" name="DepreciationValue" class="financial-value"/>
+                                        <ui:Label text="Depreciation" name="DepreciationDescription" class="financial-description"/>
+                                    </ui:VisualElement>
                                 </ui:VisualElement>
+                                <ui:VisualElement name="SummaryDivider" style="flex-grow: 0; height: 5px; width: 100%; flex-shrink: 0; background-color: rgb(47, 72, 88); margin-top: 15px; margin-bottom: 15px;"/>
+                                <ui:Label text="[Value]" name="CompensationValue" style="font-size: 40px; -unity-font-style: bold; -unity-text-align: upper-right;"/>
+                                <ui:Label text="Total" name="CompensationDescription" class="financial-description"/>
                             </ui:VisualElement>
-                            <ui:VisualElement name="SummaryDivider" style="flex-grow: 0; height: 2px; width: 100%; flex-shrink: 0; background-color: rgb(0, 0, 0);"/>
-                            <ui:Label text="[Value]" name="CompensationValue"/>
-                            <ui:Button text="Nailed It" name="InsuranceConfirmButton"/>
+                            <ui:Button text="Nailed It" name="InsuranceConfirmButton" class="insurance-button"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
