@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfee7d51b81b45718b74b1d814266ae9, type: 3}
+  m_Name: Dialogue 19
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogue.DialogueData
+  presentation: 0
+  lines:
+  - speaker: '{player}'
+    text: My dad reminded me to get understand of the scope of home insurance and
+      how to use it.
+    cue: 
+  - speaker: '{player}'
+    text: I just bought a new laptop. Should I purchase new home insurance?
+    cue: 
+  - speaker: Friend
+    text: No need. As long as the total coverage amount is sufficient, this is already
+      included.
+    cue: 
+  - speaker: '{player}'
+    text: Okay.
+    cue: 
+  choicePrompt:
+    speaker: 
+    text: 
+    cue: 
+  choices: []
