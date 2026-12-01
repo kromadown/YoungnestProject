@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Dialogue;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -40,7 +39,7 @@ namespace Phone.InsuranceApp
         private Toggle _receiptRequirement;
         private Toggle _accidentRequirement;
         
-        private int compensation => Mathf.Max(0, assessedLoss - deductible - depreciation);
+        private int Compensation => Mathf.Max(0, assessedLoss - deductible - depreciation);
         
         private enum InsuranceState
         {
@@ -53,12 +52,10 @@ namespace Phone.InsuranceApp
         private InsuranceState _currentState = InsuranceState.Idle;
         public bool IsSubmitted => _currentState == InsuranceState.Submitted;
 
-        private readonly HashSet<InsuranceRequirement> _completedRequirements = new();
-
         private bool AllRequirementsMet => 
-            _completedRequirements.Contains(InsuranceRequirement.Photo) &&
-            _completedRequirements.Contains(InsuranceRequirement.Receipt) &&
-            _completedRequirements.Contains(InsuranceRequirement.AccidentDetails);
+            _photoRequirement.value &&
+            _receiptRequirement.value &&
+            _accidentRequirement.value;
 
         private bool CanUpload => _currentState == InsuranceState.PendingUpload && AllRequirementsMet;
 
@@ -107,10 +104,6 @@ namespace Phone.InsuranceApp
                     Debug.LogError("Insurance UI elements are missing.", this);
                     return false;
                 }
-                
-                _photoRequirement.SetEnabled(false);
-                _receiptRequirement.SetEnabled(false);
-                _accidentRequirement.SetEnabled(false);
                     
                 return true;
             }
@@ -149,6 +142,10 @@ namespace Phone.InsuranceApp
                 {
                     _confirmButton.clicked += ConfirmSummary;
                 }
+
+                _photoRequirement?.RegisterValueChangedCallback(OnRequirementChanged);
+                _receiptRequirement?.RegisterValueChangedCallback(OnRequirementChanged);
+                _accidentRequirement?.RegisterValueChangedCallback(OnRequirementChanged);
             }
 
             private void UnSubscribeEvents()
@@ -162,9 +159,18 @@ namespace Phone.InsuranceApp
                 {
                     _confirmButton.clicked -= ConfirmSummary;
                 }
+                
+                _photoRequirement?.UnregisterValueChangedCallback(OnRequirementChanged);
+                _receiptRequirement?.UnregisterValueChangedCallback(OnRequirementChanged);
+                _accidentRequirement?.UnregisterValueChangedCallback(OnRequirementChanged);
             }
 
         #endregion
+
+        private void OnRequirementChanged(ChangeEvent<bool> evt)
+        {
+            _uploadButton.SetEnabled(CanUpload);
+        }
         
         public void OpenInsurance()
         {
@@ -180,7 +186,10 @@ namespace Phone.InsuranceApp
         {
             if (_currentState != InsuranceState.Idle) return;
             
-            _completedRequirements.Clear();
+            _photoRequirement.SetValueWithoutNotify(false);
+            _receiptRequirement.SetValueWithoutNotify(false);
+            _accidentRequirement.SetValueWithoutNotify(false);
+            
             _currentState = InsuranceState.PendingUpload;
             
             RefreshUI();
@@ -196,14 +205,6 @@ namespace Phone.InsuranceApp
             RefreshUI();
         }
 
-        public void CompleteRequirement(InsuranceRequirement requirement)
-        {
-            if (_currentState != InsuranceState.PendingUpload) return;
-            
-            _completedRequirements.Add(requirement);
-            RefreshUI();
-        }
-
         private void ConfirmSummary()
         {
             if (_currentState != InsuranceState.Summary) return;
@@ -215,18 +216,6 @@ namespace Phone.InsuranceApp
 
         #region Refreshers
 
-            private void RefreshRequirements()
-            {
-                _photoRequirement.SetValueWithoutNotify(
-                    _completedRequirements.Contains(InsuranceRequirement.Photo));
-                
-                _receiptRequirement.SetValueWithoutNotify(
-                    _completedRequirements.Contains(InsuranceRequirement.Receipt));
-                
-                _accidentRequirement.SetValueWithoutNotify(
-                    _completedRequirements.Contains(InsuranceRequirement.AccidentDetails));
-            }
-
             private void RefreshUI()
             {
                 var pending = 
@@ -236,7 +225,6 @@ namespace Phone.InsuranceApp
                 _insuranceBadge.style.display = pending ? DisplayStyle.Flex : DisplayStyle.None;
                 
                 _uploadButton.SetEnabled(CanUpload);
-                RefreshRequirements();
                 
                 _uploadButton.text = IsSubmitted ? submittedButtonText : idleButtonText;
 
@@ -248,7 +236,16 @@ namespace Phone.InsuranceApp
                     _ => string.Empty
                 };
                 
+                RefreshRequirementInteractivity();
                 RefreshScreen();
+            }
+            
+            private void RefreshRequirementInteractivity()
+            {
+                var interactable = _currentState == InsuranceState.PendingUpload;
+                _photoRequirement.SetEnabled(interactable);
+                _receiptRequirement.SetEnabled(interactable);
+                _accidentRequirement.SetEnabled(interactable);
             }
             
             private void RefreshScreen()
@@ -269,18 +266,10 @@ namespace Phone.InsuranceApp
                 _assessedLossValue.text = $"{assessedLoss:N0} kr";
                 _deductibleValue.text = $"{deductible:N0} kr";
                 _depreciationValue.text = $"{depreciation:N0} kr";
-                _compensationValue.text = $"{compensation:N0} kr";
+                _compensationValue.text = $"{Compensation:N0} kr";
             }
 
         #endregion
-        
-        [ContextMenu("Debug/Complete All Requirements")]
-        private void DebugCompleteRequirements()
-        {
-            CompleteRequirement(InsuranceRequirement.Photo);
-            CompleteRequirement(InsuranceRequirement.Receipt);
-            CompleteRequirement(InsuranceRequirement.AccidentDetails);
-        }
         
     }
 }
