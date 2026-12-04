@@ -30,6 +30,16 @@ namespace Room.Movement
             if (body != null && front != null) body.sprite = front;
         }
 
+        // True while walking somewhere.
+        public bool IsMoving => waypoints.Count > 0;
+
+        // Turns to look at a point without moving, e.g. at the friend after reaching the door.
+        public void FaceTowards(Vector3 point)
+        {
+            if (body == null) body = GetComponentInChildren<SpriteRenderer>();
+            Face(point - transform.position);
+        }
+
         public void MoveTo(Vector3 point, Action arrived = null)
         {
             waypoints.Clear();

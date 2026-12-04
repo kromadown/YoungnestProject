@@ -5,7 +5,8 @@ using UnityEngine;
 namespace Player
 {
     // The characters the player can pick on the character select screen, in order.
-    // The main menu shows them; the room's player (PlayerAppearance) uses the picked one's sprites.
+    // The main menu shows them; the room's player (PlayerAppearance) uses the picked one's sprites,
+    // and the friend (FriendAppearance) uses one the player didn't pick.
     [CreateAssetMenu(fileName = "PlayerCharacters", menuName = "Player/Player Characters")]
     public class PlayerCharacters : ScriptableObject
     {
@@ -30,8 +31,21 @@ namespace Player
             get
             {
                 if (characters.Count == 0) return null;
+                return characters[PickedIndex];
+            }
+        }
+
+        // A character the player didn't pick (the next one in the list after theirs), e.g. for the friend.
+        // Null when there's only one character.
+        public Character Friend =>
+            characters.Count > 1 ? characters[(PickedIndex + 1) % characters.Count] : null;
+
+        private int PickedIndex
+        {
+            get
+            {
                 var index = PlayerProfile.CharacterIndex;
-                return characters[index >= 0 && index < characters.Count ? index : 0];
+                return index >= 0 && index < characters.Count ? index : 0;
             }
         }
     }
