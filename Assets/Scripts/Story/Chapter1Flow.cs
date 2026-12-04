@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Globalization;
 using Dialogue;
+using LearnMore;
 using Phone.Messages;
 using Phone.Objectives;
 using Player;
@@ -30,6 +31,7 @@ namespace Story
         [SerializeField] private DialogueData insuranceChoice;
         [SerializeField, Min(0)] private int insurancePrice = 1500;
         [SerializeField] private DialogueData insuranceBought;
+        [SerializeField] private LearnMorePopup learnMore;
         [SerializeField] private string learnMoreUrl = "https://jessiehungyolo.github.io/youngnest-docs/home-insurance.html";
 
         [Header("1.2 A Friend Arrives with Coffee")]
@@ -197,23 +199,43 @@ namespace Story
             ChapterCompleteScreen.Finish();
         }
 
+        private IEnumerator OpenLearnMore()
+        {
+            if (learnMore != null)
+            {
+                learnMore.Open();
+                yield return new WaitUntil(() => !learnMore.IsOpen);
+                yield break;
+            }
+
+            if (!string.IsNullOrWhiteSpace(learnMoreUrl)) Application.OpenURL(learnMoreUrl);
+        }
+
         private IEnumerator AskInsurance()
         {
             var manager = DialogueManager.Instance;
             if (insuranceChoice == null || manager == null) yield break;
 
             string picked = null;
+            bool wantsLearnMore = false;
             void OnChoice(DialogueChoice choice)
             {
                 if (choice.rememberKey == InsuranceKey) picked = choice.rememberValue;
-                else if (choice.rememberKey == LearnMoreKey && !string.IsNullOrWhiteSpace(learnMoreUrl))
-                    Application.OpenURL(learnMoreUrl);
+                else if (choice.rememberKey == LearnMoreKey) wantsLearnMore = true;
             }
 
             var choicesOnly = ChoicesOnly(insuranceChoice);
             manager.ChoiceMade += OnChoice;
             yield return Play(insuranceChoice);
-            while (picked == null) yield return Play(choicesOnly);
+            while (picked == null)
+            {
+                if (wantsLearnMore)
+                {
+                    wantsLearnMore = false;
+                    yield return OpenLearnMore();
+                }
+                yield return Play(choicesOnly);
+            }
             manager.ChoiceMade -= OnChoice;
             Destroy(choicesOnly);
             
