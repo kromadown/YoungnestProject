@@ -29,7 +29,7 @@
 }
 
 .app-label {
-    font-size: 20px;
+    font-size: 24px;
     margin-top: 10px;
     -unity-font-style: bold;
     text-shadow: 0 0 0 rgb(0, 0, 0);
@@ -57,7 +57,7 @@
 }
 
 .status-label {
-    font-size: 18px;
+    font-size: 20px;
 }
 
 .phone-screen {
@@ -159,6 +159,7 @@
 
 .outgoing-message {
     justify-content: flex-end;
+    font-size: 18px;
 }
 
 .outgoing-message #BubbleBackground {
@@ -194,7 +195,7 @@
     background-color: rgb(182, 208, 228);
     color: rgb(47, 72, 88);
     border-radius: 10px;
-    font-size: 20px;
+    font-size: 24px;
     white-space: normal;
     -unity-text-align: middle-left;
 }
@@ -282,7 +283,6 @@
 
 .mobile-layout .reply-choice {
     min-height: 60px;
-    font-size: 20px;
 }
 
 .app-icon {
@@ -406,4 +406,11 @@
 
 .insurance-requirement:checked {
     background-color: rgb(222, 239, 222);
+}
+
+.app-header {
+    font-size: 30px;
+    color: rgb(47, 72, 88);
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
 }
