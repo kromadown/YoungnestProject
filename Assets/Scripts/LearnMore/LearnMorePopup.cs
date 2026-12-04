@@ -45,6 +45,11 @@ namespace LearnMore
             RefreshDot();
         }
 
+        private void Update()
+        {
+            if (IsOpen && Story.PauseMenu.IsPaused) Close();
+        }
+
         public void SetChapter(int chapter)
         {
             currentChapter = Mathf.Max(1, chapter);
