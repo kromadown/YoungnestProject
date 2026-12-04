@@ -6,34 +6,40 @@ namespace Room.UI
 {
     public class RoomHUD : MonoBehaviour
     {
-        [SerializeField] TMP_Text nameText;
+        [SerializeField] TMP_Text dayText;
+        [SerializeField, Min(1)] int day = 1;
+        [SerializeField] string dayFormat = "Day {0}";
         [SerializeField] TMP_Text moneyText;
-        [SerializeField] string moneyFormat = "$ {0}";
+        [SerializeField] string moneyFormat = "{0}kr";
 
         void OnEnable()
         {
-            PlayerProfile.NameChanged += ShowName;
             PlayerProfile.MoneyChanged += ShowMoney;
-            ShowName(PlayerProfile.Name);
+            ShowDay();
             ShowMoney(PlayerProfile.Money);
         }
 
         void OnDisable()
         {
-            PlayerProfile.NameChanged -= ShowName;
             PlayerProfile.MoneyChanged -= ShowMoney;
         }
 
-        void ShowName(string playerName)
+        public void SetDay(int value)
         {
-            if (nameText == null) return;
-            nameText.text = string.IsNullOrWhiteSpace(playerName) ? PlayerProfile.DefaultName : playerName;
+            day = Mathf.Max(1, value);
+            ShowDay();
+        }
+
+        void ShowDay()
+        {
+            if (dayText == null) return;
+            dayText.text = string.Format(dayFormat, day);
         }
 
         void ShowMoney(int amount)
         {
             if (moneyText == null) return;
-            moneyText.text = string.Format(moneyFormat, amount);
+            moneyText.text = string.Format(System.Globalization.CultureInfo.InvariantCulture, moneyFormat, amount);
         }
     }
 }
