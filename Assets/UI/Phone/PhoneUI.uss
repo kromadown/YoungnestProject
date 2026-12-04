@@ -198,6 +198,9 @@
     font-size: 24px;
     white-space: normal;
     -unity-text-align: middle-left;
+    transition-property: scale;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out;
 }
 
 .mobile-layout #PhoneOverlay {
@@ -413,4 +416,39 @@
     color: rgb(47, 72, 88);
     -unity-text-align: middle-center;
     -unity-font-style: bold;
+}
+
+.reply-choice:hover {
+    background-color: rgb(202, 224, 238);
+    scale: 1 1;
+}
+
+.reply-choice:active {
+    background-color: rgb(158, 191, 212);
+    scale: 0.95 0.95;
+}
+
+#BackButton {
+    transition-property: scale;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out;
+}
+
+#BackButton:hover {
+    scale: 1.05 1.05;
+}
+
+#BackButton:active {
+    scale: 0.95 0.95;
+}
+
+#HomeIndicator {
+}
+
+#HomeIndicator:hover {
+    scale: 1.05 1.05;
+}
+
+#HomeIndicator:active {
+    scale: 0.95 0.95;
 }
