@@ -1066,7 +1066,7 @@ MonoBehaviour:
   messageManager: {fileID: 1591322234}
   momMessage: {fileID: 11400000, guid: 8d166bcb9ff9e0146930a66cb21350f2, type: 2}
   momMessageCue: mom_message
-  momReplyDelay: 4
+  momReplyDelay: 0.5
   momReply: {fileID: 11400000, guid: 403d913080e143d58ff1b917f3a83942, type: 2}
   momAllowance: 15000
   insuranceChoice: {fileID: 11400000, guid: 3d22bf9c39627f24c9ac30c2c3901888, type: 2}
