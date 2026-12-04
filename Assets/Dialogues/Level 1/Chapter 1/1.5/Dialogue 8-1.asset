@@ -17,7 +17,7 @@ MonoBehaviour:
     text: "I am very sorry. I will do my best to make amends."
     cue: 
   - speaker: Friend
-    text: "Would SEK 1,500 be okay? That\u2019s all the money I have."
+    text: "Would 1500kr be okay? That\u2019s all the money I have."
     cue: 
   - speaker: '{player}'
     text: "Sure, don\u2019t worry, I bought home insurance for my laptop."

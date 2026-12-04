@@ -22,7 +22,7 @@ MonoBehaviour:
     cue: 
   choices:
   - text: Mom's right, I should take a look at it. The insurance premium is $1000
-      per month, and my laptop is worth SEK 12000...
+      per month, and my laptop is worth 12000kr...
     nextDialogue: {fileID: 11400000, guid: eccbead9d7f545cabf546a0728c34226, type: 2}
     rememberKey: insurance
     rememberValue: taken
