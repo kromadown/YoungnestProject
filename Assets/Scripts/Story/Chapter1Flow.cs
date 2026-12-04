@@ -2,6 +2,7 @@ using System.Collections;
 using System.Globalization;
 using Dialogue;
 using LearnMore;
+using MiniGames;
 using Phone.Messages;
 using Phone.Objectives;
 using Player;
@@ -72,6 +73,7 @@ namespace Story
         [Tooltip("Paid from the wallet when the player has no insurance. Shown on the Chapter Complete screen as {laptop_cost}.")]
         [SerializeField, Min(0)] private int laptopRepairCost = 12000;
         [SerializeField, Min(0)] private int friendCompensation = 1500;
+        [SerializeField] private InvoiceMinigame invoiceMinigame;
         [SerializeField] private bool waitForInsuranceClaim;
         [SerializeField] private string friendLeavesCue = "friend_leaves";
 
@@ -189,6 +191,7 @@ namespace Story
             DialogueManager.CueFired += OnCue;
             yield return Play(_insured ? insuredOutcome : uninsuredOutcome);
             DialogueManager.CueFired -= OnCue;
+            if (_insured) yield return PlayInvoiceMinigame();
             if (_insured && waitForInsuranceClaim) yield return new WaitUntil(() => _claimDone);
             if (!_insured) PayForLaptop();
             yield return Play(_insured ? insuredEnding : uninsuredEnding);
@@ -197,6 +200,19 @@ namespace Story
 
             // Counts this chapter as finished (Level Select unlocks the next one) and shows the Chapter Complete screen.
             ChapterCompleteScreen.Finish();
+        }
+
+        private IEnumerator PlayInvoiceMinigame()
+        {
+            if (invoiceMinigame == null) yield break;
+
+            bool next = false;
+            void OnNext() => next = true;
+            invoiceMinigame.NextPressed += OnNext;
+            invoiceMinigame.gameObject.SetActive(true);
+            yield return new WaitUntil(() => next);
+            invoiceMinigame.NextPressed -= OnNext;
+            invoiceMinigame.gameObject.SetActive(false);
         }
 
         private IEnumerator OpenLearnMore()
