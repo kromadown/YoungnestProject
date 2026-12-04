@@ -21,6 +21,7 @@ namespace Story
 
         [Header("1.1 A Message from Mom")]
         [SerializeField, Min(0)] private float startDelay = 1f;
+        [SerializeField, Min(0)] private int startingMoney = 0;
         [SerializeField] private DialogueData arrival;
         [SerializeField] private MessageManager messageManager;
         [SerializeField] private PhoneMessageSequence momMessage;
@@ -32,6 +33,7 @@ namespace Story
         [SerializeField] private DialogueData insuranceChoice;
         [SerializeField, Min(0)] private int insurancePrice = 1500;
         [SerializeField] private DialogueData insuranceBought;
+        [SerializeField] private DialogueData insuranceSkipped;
         [SerializeField] private LearnMorePopup learnMore;
         [SerializeField] private string learnMoreUrl = "https://jessiehungyolo.github.io/youngnest-docs/home-insurance.html";
 
@@ -47,7 +49,7 @@ namespace Story
         [SerializeField] private DialogueData friendArrives;
         [Tooltip("Where the player walks after the friend comes in. Same numbers as the Player's Position " +
                  "in the inspector (measured from the room, not the scene).")]
-        [SerializeField] private Vector2 playerTablePosition = new(1f, -1.05f);
+        [SerializeField] private Vector2 playerTablePosition = new(1f, -1.35f);
         [Tooltip("Where the friend walks after coming in. Same numbers as the Friend's Position in the " +
                  "inspector (measured from the room, not the scene).")]
         [SerializeField] private Vector2 friendTablePosition = new(-0.4f, -1.7f);
@@ -109,6 +111,7 @@ namespace Story
             if (player != null) _playerMover = player.GetComponent<PlayerMover>();
             if (friend != null) _friendMover = friend.GetComponent<PlayerMover>();
 
+            PlayerProfile.SetMoney(startingMoney);
             StartCoroutine(Run());
         }
 
@@ -258,7 +261,11 @@ namespace Story
             CompleteObjective(insuranceObjective);
 
             _insured = picked == Bought;
-            if (!_insured) yield break;
+            if (!_insured)
+            {
+                yield return Play(insuranceSkipped);
+                yield break;
+            }
 
             if (!PlayerProfile.TrySpend(insurancePrice))
                 Debug.LogWarning($"Bought insurance but the wallet has only {PlayerProfile.Money}.", this);
@@ -317,7 +324,7 @@ namespace Story
             if (!PlayerProfile.TrySpend(cost))
                 Debug.LogWarning($"Laptop costs {cost} but the wallet has only {PlayerProfile.Money}.", this);
 
-            StoryChoices.Set("laptop_cost", cost.ToString("N0", CultureInfo.InvariantCulture));
+            StoryChoices.Set("laptop_cost", cost.ToString(CultureInfo.InvariantCulture));
         }
 
         [ContextMenu("Complete Insurance Claim")]

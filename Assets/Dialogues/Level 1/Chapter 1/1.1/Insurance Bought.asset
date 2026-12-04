@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Insurance Bought
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue.DialogueData
   lines:
+  - speaker: '{player}'
+    text: "Better safe than sorry. This laptop is really important for my studies\u2014I can't afford to lose it."
+    cue: 
   - speaker: 
     text: You kept the receipts and took photos of your laptop, as required by
       your home insurance policy.

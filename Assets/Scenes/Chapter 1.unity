@@ -589,7 +589,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2277979535890713851, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: clickText
-      value: My new laptop bought for 15 000 SEK.
+      value: My new laptop bought for 15000kr.
       objectReference: {fileID: 0}
     - target: {fileID: 6361804903730874519, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1065,6 +1065,7 @@ MonoBehaviour:
   insuranceChoice: {fileID: 11400000, guid: 3d22bf9c39627f24c9ac30c2c3901888, type: 2}
   insurancePrice: 1500
   insuranceBought: {fileID: 11400000, guid: c2564ac9c70b48bfa0a862c5a4226985, type: 2}
+  insuranceSkipped: {fileID: 11400000, guid: 0fdd3fb213874b0f942c569ac61c6c72, type: 2}
   learnMore: {fileID: 1924953311}
   learnMoreUrl: https://jessiehungyolo.github.io/youngnest-docs/home-insurance.html
   knockDelay: 3
