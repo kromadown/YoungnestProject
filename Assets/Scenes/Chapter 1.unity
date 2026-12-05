@@ -1055,11 +1055,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Story.Chapter1Flow
   startDelay: 1
+  startingMoney: 0
   arrival: {fileID: 11400000, guid: d9c228d07bbc4c6585ef841f64111cfc, type: 2}
   messageManager: {fileID: 1591322234}
   momMessage: {fileID: 11400000, guid: 8d166bcb9ff9e0146930a66cb21350f2, type: 2}
   momMessageCue: mom_message
-  momReplyDelay: 4
+  momReplyDelay: 0.5
   momReply: {fileID: 11400000, guid: 403d913080e143d58ff1b917f3a83942, type: 2}
   momAllowance: 15000
   insuranceChoice: {fileID: 11400000, guid: 3d22bf9c39627f24c9ac30c2c3901888, type: 2}
@@ -1076,6 +1077,9 @@ MonoBehaviour:
   knockFocusSize: 3
   friend: {fileID: 0}
   friendArrives: {fileID: 11400000, guid: d452db78ef4bb484a9200ed1b84c5866, type: 2}
+  playerTablePosition: {x: 1, y: -1.35}
+  friendTablePosition: {x: -0.4, y: -1.7}
+  maxWalkSeconds: 10
   lookForCamera: {fileID: 0}
   vlogCamera: {fileID: 0}
   recordingText: It's still recording.
@@ -1284,75 +1288,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63254715a5924e689f8eedf7c008d53c, type: 3}
---- !u!1001 &2744207347644340973
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.36171
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.25941
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6744933235649226395, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: m_Name
-      value: DialogueRouter
-      objectReference: {fileID: 0}
-    - target: {fileID: 6938631840521959305, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: phoneUIController
-      value: 
-      objectReference: {fileID: 1551853159}
-    - target: {fileID: 6938631840521959305, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: roomDialogueManager
-      value: 
-      objectReference: {fileID: 390918482}
-    - target: {fileID: 6938631840521959305, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
-      propertyPath: phoneDialogueController
-      value: 
-      objectReference: {fileID: 1551853166}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
 --- !u!1001 &1924953310
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1573,6 +1508,75 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12b021242ebd4da6935d023fefb2bf07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MiniGames.InvoiceMinigame
+--- !u!1001 &2744207347644340973
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.36171
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.25941
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2670930046664013316, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6744933235649226395, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: m_Name
+      value: DialogueRouter
+      objectReference: {fileID: 0}
+    - target: {fileID: 6938631840521959305, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: phoneUIController
+      value: 
+      objectReference: {fileID: 1551853159}
+    - target: {fileID: 6938631840521959305, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: roomDialogueManager
+      value: 
+      objectReference: {fileID: 390918482}
+    - target: {fileID: 6938631840521959305, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
+      propertyPath: phoneDialogueController
+      value: 
+      objectReference: {fileID: 1551853166}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 11aef79b8254449478cb6259c95ee75d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
