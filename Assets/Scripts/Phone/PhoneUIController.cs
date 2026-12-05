@@ -1,4 +1,5 @@
 using Phone.CameraApp;
+using Phone.InsuranceApp;
 using Phone.Messages;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,6 +14,7 @@ namespace Phone
 
         private PhoneMessagesUI _messagesUI;
         private PhoneCameraUI _cameraUI;
+        private PhoneInsuranceUI _insuranceUI;
         
         private VisualElement _root;
         private VisualElement _phoneOverlay;
@@ -23,6 +25,7 @@ namespace Phone
         private Button _cameraButton;
         private Button _homeButton;
         private Button _backButton;
+        private Button _insuranceButton;
         
         private bool? _currentMobileMode;
         private bool _isPhoneOpen;
@@ -34,18 +37,47 @@ namespace Phone
         {
             Home,
             Messages,
-            Camera
+            Camera,
+            Insurance
         }
         
         private PhoneApp _currentApp = PhoneApp.Home;
 
         private void OnEnable()
         {
-            _root = GetComponent<UIDocument>().rootVisualElement;
-            _root.pickingMode = PickingMode.Ignore;
-            
             _messagesUI = GetComponent<PhoneMessagesUI>();
             _cameraUI = GetComponent<PhoneCameraUI>();
+            _insuranceUI = GetComponent<PhoneInsuranceUI>();
+            
+            AssignUIElements();
+
+            if (_phoneOverlay == null ||
+                _phoneToggleButton == null ||
+                _homeScreen == null ||
+                _messagesButton == null ||
+                _cameraButton == null ||
+                _homeButton == null ||
+                _backButton == null ||
+                _insuranceButton == null ||
+                _insuranceUI == null)
+            {
+                Debug.LogError("Phone UI elements are missing.", this);
+                enabled = false;
+                return;
+            }
+
+            SubscribeToButtonEvents();
+            
+            SetCurrentApp(PhoneApp.Home);
+            
+            _currentMobileMode = null;
+            UpdateUI();
+        }
+
+        private void AssignUIElements()
+        {
+            _root = GetComponent<UIDocument>().rootVisualElement;
+            _root.pickingMode = PickingMode.Ignore;
             
             _homeScreen = _root.Q<VisualElement>("HomeScreen");
             _phoneOverlay = _root.Q<VisualElement>("PhoneOverlay");
@@ -55,33 +87,25 @@ namespace Phone
             _cameraButton = _root.Q<Button>("CameraButton");
             _homeButton = _root.Q<Button>("HomeIndicator");
             _backButton = _root.Q<Button>("BackButton");
+            _insuranceButton = _root.Q<Button>("InsuranceButton");
+        }
 
-            if (_phoneOverlay == null ||
-                _phoneToggleButton == null ||
-                _homeScreen == null ||
-                _messagesButton == null ||
-                _cameraButton == null ||
-                _homeButton == null ||
-                _backButton == null)
-            {
-                Debug.LogError("Phone UI elements are missing.", this);
-                enabled = false;
-                return;
-            }
-
+        private void SubscribeToButtonEvents()
+        {
             _phoneToggleButton.clicked += TogglePhone;
             _messagesButton.clicked += OpenMessages;
             _cameraButton.clicked += OpenCamera;
             _homeButton.clicked += GoHome;
             _backButton.clicked += GoBack;
-            
-            SetCurrentApp(PhoneApp.Home);
-            
-            _currentMobileMode = null;
-            UpdateUI();
+            _insuranceButton.clicked += OpenInsurance;
         }
 
         private void OnDisable()
+        {
+            UnsubscribeFromButtonEvents();
+        }
+
+        private void UnsubscribeFromButtonEvents()
         {
             if (_phoneToggleButton != null)
             {
@@ -106,6 +130,11 @@ namespace Phone
             if (_backButton != null)
             {
                 _backButton.clicked -= GoBack;
+            }
+
+            if (_insuranceButton != null)
+            {
+                _insuranceButton.clicked -= OpenInsurance;
             }
         }
 
@@ -185,6 +214,15 @@ namespace Phone
             SetCurrentApp(PhoneApp.Camera);
         }
 
+        private void OpenInsurance()
+        {
+            if (_currentApp != PhoneApp.Home) return;
+            if (!_insuranceUI.isActiveAndEnabled) return;
+            
+            _insuranceUI.OpenInsurance();
+            SetCurrentApp(PhoneApp.Insurance);
+        }
+
         private void GoBack()
         {
             if (_currentApp == PhoneApp.Home) return;
@@ -207,6 +245,10 @@ namespace Phone
                 
                 case PhoneApp.Camera:
                     _cameraUI.CloseCamera();
+                    break;
+                
+                case PhoneApp.Insurance:
+                    _insuranceUI.CloseInsurance();
                     break;
             }
             

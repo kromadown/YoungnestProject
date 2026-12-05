@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Dialogue;
 using Story;
 using UnityEngine;
@@ -41,16 +42,11 @@ namespace Phone.Messages
 
             if (_pendingReplies.ContainsKey(contact))
             {
-                Debug.LogWarning($"COntact {contact.DisplayName} already has a pending reply.", this);
+                Debug.LogWarning($"Contact {contact.DisplayName} already has a pending reply.", this);
                 return;
             }
 
-            foreach (var line in dialogue.Lines)
-            {
-                if (string.IsNullOrWhiteSpace(line.text)) continue;
-                
-                messageManager.ReceiveMessage(contact, line.text);
-            }
+            DeliverDialogueLines(dialogue, contact);
 
             if (!dialogue.HasChoices)
             {
@@ -74,23 +70,17 @@ namespace Phone.Messages
 
         public void SelectReply(PhoneContact contact, DialogueChoice choice)
         {
-            if (contact == null || choice == null || !_pendingReplies.TryGetValue(contact, out var pending))
+            if (contact == null || 
+                choice == null || 
+                !_pendingReplies.TryGetValue(contact, out var pending))
             {
                 return;
             }
 
-            var isValidChoice = false;
-
-            foreach (var availableChoice in pending.Dialogue.Choices)
+            if (!pending.Dialogue.Choices.Contains(choice))
             {
-                if (availableChoice == choice)
-                {
-                    isValidChoice = true;
-                    break;
-                }
+                return;
             }
-
-            if (!isValidChoice) return;
 
             if (choice.nextDialogue != null && DialogueRouter.Instance == null)
             {
@@ -115,6 +105,16 @@ namespace Phone.Messages
             }
             
             DialogueRouter.Instance.Play(choice.nextDialogue, pending.OnFinished, contact);
+        }
+
+        private void DeliverDialogueLines(DialogueData dialogue, PhoneContact contact)
+        {
+            foreach (var line in dialogue.Lines)
+            {
+                if (string.IsNullOrWhiteSpace(line.text)) continue;
+                
+                messageManager.ReceiveMessage(contact, line.text);
+            }
         }
     }
 }
