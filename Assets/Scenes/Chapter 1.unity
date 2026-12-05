@@ -970,6 +970,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 3270466239946617619, guid: e5db471e6d4f5a447b81f56e21e5fd84, type: 3}
   m_PrefabInstance: {fileID: 1132738313}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1790227651 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3355737169283324960, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
+  m_PrefabInstance: {fileID: 358873513}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f47cc918d681d848af5d5d5d3a20731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Phone.InsuranceApp.PhoneInsuranceUI
 --- !u!212 &1900000001 stripped
 SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 5043156558340499938, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
@@ -1096,14 +1107,17 @@ MonoBehaviour:
   laptopRepairCost: 12000
   friendCompensation: 1500
   invoiceMinigame: {fileID: 1924953321}
-  waitForInsuranceClaim: 0
+  waitForInsuranceClaim: 1
   friendLeavesCue: friend_leaves
   insuredEnding: {fileID: 11400000, guid: bc1485eab507155449a73f5bb28f2856, type: 2}
   uninsuredEnding: {fileID: 11400000, guid: 9d529878650c4014a955397cbfe7ebe5, type: 2}
+  insuranceUI: {fileID: 1790227651}
+  phoneUIController: {fileID: 1551853159}
   objectiveManager: {fileID: 1595425217}
   readTextObjective: {fileID: 11400000, guid: 5fa4a263bc61cc24f9fe9b98f7594141, type: 2}
   insuranceObjective: {fileID: 11400000, guid: a86895f980834f444b7356fcd8dff661, type: 2}
   doorObjective: {fileID: 11400000, guid: ccbaf0dcacbcf3145968075761321b9b, type: 2}
+  insuranceUploadObjective: {fileID: 11400000, guid: b768f4755e0dce840b45a9604836249e, type: 2}
   cameraObjective: {fileID: 0}
 --- !u!212 &1900000014 stripped
 SpriteRenderer:
@@ -1120,7 +1134,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3609713869524622157, guid: aae763e84b7f3264e91258bce4b974cd, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -3.9996948
+      value: -3.999817
       objectReference: {fileID: 0}
     - target: {fileID: 5149217628569074364, guid: aae763e84b7f3264e91258bce4b974cd, type: 3}
       propertyPath: m_Pivot.x
@@ -1375,6 +1389,10 @@ PrefabInstance:
     - target: {fileID: 1283967389427254100, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5038761892204254635, guid: add404e2eecfe48cda13c69460afe849, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -52
       objectReference: {fileID: 0}
     - target: {fileID: 8774703305038065310, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_Name
