@@ -3,6 +3,8 @@ using System.Globalization;
 using Dialogue;
 using LearnMore;
 using MiniGames;
+using Phone;
+using Phone.InsuranceApp;
 using Phone.Messages;
 using Phone.Objectives;
 using Player;
@@ -82,18 +84,23 @@ namespace Story
         [Header("1.5 The Reveal")]
         [SerializeField] private DialogueData insuredEnding;
         [SerializeField] private DialogueData uninsuredEnding;
+
+        [Header("Insurance")] 
+        [SerializeField] private PhoneInsuranceUI insuranceUI;
+        [SerializeField] private PhoneUIController phoneUIController;
         
         [Header("Notes App Objectives")]
         [SerializeField] private ObjectiveManager objectiveManager;
         [SerializeField] private ObjectiveData readTextObjective;
         [SerializeField] private ObjectiveData insuranceObjective;
         [SerializeField] private ObjectiveData doorObjective;
+        [SerializeField] private ObjectiveData insuranceUploadObjective;
         [SerializeField] private ObjectiveData cameraObjective;
         
 
         private bool _insured;
         private bool _momMessageSent;
-        private bool _claimDone;
+        
         private Sprite _doorClosedSprite;
         private PlayerMover _playerMover;
         private PlayerMover _friendMover;
@@ -194,10 +201,32 @@ namespace Story
             DialogueManager.CueFired += OnCue;
             yield return Play(_insured ? insuredOutcome : uninsuredOutcome);
             DialogueManager.CueFired -= OnCue;
-            if (_insured) yield return PlayInvoiceMinigame();
-            if (_insured && waitForInsuranceClaim) yield return new WaitUntil(() => _claimDone);
-            if (!_insured) PayForLaptop();
-            yield return Play(_insured ? insuredEnding : uninsuredEnding);
+
+            if (_insured)
+            {
+                yield return PlayInvoiceMinigame();
+
+                if (waitForInsuranceClaim)
+                {
+                    if (insuranceUI == null ||
+                        !insuranceUI.isActiveAndEnabled ||
+                        phoneUIController == null ||
+                        !phoneUIController.isActiveAndEnabled)
+                    {
+                        Debug.LogError("Insurance claim setup is not completed", this);
+                        yield break;
+                    }
+
+                    yield return WaitForInsuranceUpload();
+                }
+
+                else
+                {
+                    PayForLaptop();
+                }
+
+                yield return Play(_insured ? insuredEnding : uninsuredEnding);
+            }
 
             StoryChoices.Set("chapter1", "done");
 
@@ -327,12 +356,6 @@ namespace Story
             StoryChoices.Set("laptop_cost", cost.ToString(CultureInfo.InvariantCulture));
         }
 
-        [ContextMenu("Complete Insurance Claim")]
-        public void CompleteInsuranceClaim()
-        {
-            _claimDone = true;
-        }
-
         private void FriendLeaves()
         {
             if (friend != null) friend.SetActive(false);
@@ -445,6 +468,19 @@ namespace Story
             if (objectiveManager == null || objective == null) return;
 
             objectiveManager.CompleteObjective(objective);
+        }
+
+        private IEnumerator WaitForInsuranceUpload()
+        {
+            ActivateObjective(insuranceUploadObjective);
+            
+            insuranceUI.RequestUpload();
+
+            yield return new WaitUntil(() => insuranceUI.IsSubmitted);
+            
+            CompleteObjective(insuranceUploadObjective);
+            
+            phoneUIController.CloseForRoomDialogue();
         }
     }
 }
