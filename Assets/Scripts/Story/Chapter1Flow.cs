@@ -202,31 +202,23 @@ namespace Story
             yield return Play(_insured ? insuredOutcome : uninsuredOutcome);
             DialogueManager.CueFired -= OnCue;
 
-            if (_insured)
+            if (_insured && waitForInsuranceClaim)
             {
-                yield return PlayInvoiceMinigame();
-
-                if (waitForInsuranceClaim)
+                if (insuranceUI == null ||
+                    !insuranceUI.isActiveAndEnabled ||
+                    phoneUIController == null ||
+                    !phoneUIController.isActiveAndEnabled)
                 {
-                    if (insuranceUI == null ||
-                        !insuranceUI.isActiveAndEnabled ||
-                        phoneUIController == null ||
-                        !phoneUIController.isActiveAndEnabled)
-                    {
-                        Debug.LogError("Insurance claim setup is not completed", this);
-                        yield break;
-                    }
-
-                    yield return WaitForInsuranceUpload();
+                    Debug.LogError("Insurance claim setup is not completed", this);
+                    yield break;
                 }
 
-                else
-                {
-                    PayForLaptop();
-                }
-
-                yield return Play(_insured ? insuredEnding : uninsuredEnding);
+                yield return WaitForInsuranceUpload();
             }
+
+            if (!_insured) PayForLaptop();
+
+            yield return Play(_insured ? insuredEnding : uninsuredEnding);
 
             StoryChoices.Set("chapter1", "done");
 
@@ -299,6 +291,7 @@ namespace Story
             if (!PlayerProfile.TrySpend(insurancePrice))
                 Debug.LogWarning($"Bought insurance but the wallet has only {PlayerProfile.Money}.", this);
             yield return Play(insuranceBought);
+            yield return PlayInvoiceMinigame();
         }
 
         private static DialogueData ChoicesOnly(DialogueData dialogue)
@@ -353,7 +346,7 @@ namespace Story
             if (!PlayerProfile.TrySpend(cost))
                 Debug.LogWarning($"Laptop costs {cost} but the wallet has only {PlayerProfile.Money}.", this);
 
-            StoryChoices.Set("laptop_cost", cost.ToString(CultureInfo.InvariantCulture));
+            StoryChoices.Set("laptop_cost", cost.ToString("N0", CultureInfo.InvariantCulture));
         }
 
         private void FriendLeaves()

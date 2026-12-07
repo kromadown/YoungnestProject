@@ -24,12 +24,12 @@ MonoBehaviour:
         destroyed or stolen. Without it, replacing everything comes straight out
         of your own pocket."
     - chapter: 1
-      title: Damage that IS covered
+      title: "\u221A Damage that IS covered"
       body: "\u2022 Fire, smoke and water damage\n\u2022 Theft and vandalism\n\u2022
         Accidental damage to electronics (e.g. dropped laptop)\n\u2022 Storm and
         natural disaster damage\n\u2022 Damage during a move (with moving insurance)"
     - chapter: 1
-      title: Damage that is NOT covered
+      title: "\u00D7 Damage that is NOT covered"
       body: "\u2022 Normal wear and tear\n\u2022 Damage caused on purpose\n\u2022
         Damage from serious neglect (e.g. leaving a window open in a storm)\n\u2022
         Items worth more than the policy limit (check your valuables cap)"
@@ -60,7 +60,7 @@ MonoBehaviour:
         accidents or high-value items. Add-ons extend the safety net to those gaps.
         You pick what you need and pay a little more each month."
     - chapter: 1
-      title: Damage that IS covered
+      title: "\u221A Damage that IS covered"
       body: "\u2022 <b>Drulle / allrisk</b> \u2014 sudden accidents: dropped phone,
         coffee spilled on laptop, broken glasses\n\u2022 <b>V\xE4rdesakf\xF6rs\xE4kring</b>
         \u2014 valuables above the standard cap: expensive laptops, jewellery, watches,
@@ -70,7 +70,7 @@ MonoBehaviour:
         damage in a co-op flat (floors, kitchen, bathroom)\n\u2022 <b>All-risk outside
         the home</b> \u2014 accidental damage while travelling or at school"
     - chapter: 1
-      title: Damage that is NOT covered
+      title: "\u00D7 Damage that is NOT covered"
       body: "\u2022 Normal wear and tear\n\u2022 Technical faults or manufacturing
         defects (that's the manufacturer's warranty)\n\u2022 Carelessness \u2014
         e.g. leaving your laptop unattended in a caf\xE9\n\u2022 Damage you cause
@@ -79,7 +79,7 @@ MonoBehaviour:
     - chapter: 1
       title: Your deductible
       body: "Add-ons don't remove your deductible. You still pay the sj\xE4lvrisk
-        (often around 1000\u20131500kr for accidental damage) each time you claim.
+        (often around 1,000\u20131,500kr for accidental damage) each time you claim.
         A higher deductible lowers your monthly fee, but costs more when something
         actually breaks."
     - chapter: 1
@@ -89,3 +89,21 @@ MonoBehaviour:
         you actually own (a new laptop? an expensive phone?).\n3. Add the extras
         you need and confirm the new price.\n4. Save your policy document \u2014
         f\xF6rs\xE4kringsvillkor \u2014 for your records."
+  - title: "After a theft (St\u00f6ld)"
+    subtitle: "What to do in the first hours \u2014 and how insurance pays you back."
+    entries:
+    - chapter: 2
+      title: "What is it?"
+      body: "If your belongings are stolen, your hemf\u00f6rs\u00e4kring's property cover (egendomsskydd) can compensate you \u2014 but only if you report it properly and can show what was taken. The police report is the key document. Without it, the insurer will likely reject the claim."
+    - chapter: 2
+      title: "\u221A What IS covered"
+      body: "\u2022 Burglary at your insured home (forced door or window, broken lock)\n\u2022 Robbery or snatch theft \u2014 threats or violence against you\n\u2022 Theft from a locked car (if items weren't left visible)\n\u2022 Electronics, clothes, furniture and cash (cash has a low cap)\n\u2022 Damage caused by the break-in itself (broken door, smashed window)"
+    - chapter: 2
+      title: "\u00D7 What is NOT covered"
+      body: "\u2022 Items stolen at a party \u2014 you let the person in voluntarily\n\u2022 Unattended belongings (laptop left on a caf\u00e9 table)\n\u2022 Theft-prone items above the policy cap (st\u00f6ldbeg\u00e4rlig egendom \u2014 electronics, jewellery, watches)\n\u2022 Cash above the small limit (often around 5,000kr)\n\u2022 No signs of forced entry \u2014 insurers may question the claim\n\u2022 Your deductible"
+    - chapter: 2
+      title: "The police report"
+      body: "Call the police first \u2014 112 if the theft is happening right now, otherwise 11414 (non-emergency) or your local station. You'll get an <i>anm\u00e4lningsnummer</i> (report number). Your insurer needs this number. Report quickly: many policies require notification within a few days, and delays can reduce compensation."
+    - chapter: 2
+      title: "How to file a theft claim"
+      body: "1. Call the police and get your <i>anm\u00e4lningsnummer</i>. Don't touch anything before they arrive if possible.\n2. Photograph the scene \u2014 broken locks, windows, the room \u2014 before cleaning up.\n3. Make a list of stolen items: description, brand, model, serial number, and roughly when and where you bought each.\n4. Find receipts, bank statements, photos or box numbers as proof of value.\n5. Contact your insurer and submit the claim with the report number, photos and list."

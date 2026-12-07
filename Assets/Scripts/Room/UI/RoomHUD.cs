@@ -10,7 +10,7 @@ namespace Room.UI
         [SerializeField, Min(1)] int day = 1;
         [SerializeField] string dayFormat = "Day {0}";
         [SerializeField] TMP_Text moneyText;
-        [SerializeField] string moneyFormat = "{0}kr";
+        [SerializeField] string moneyFormat = "{0:N0}kr";
 
         void OnEnable()
         {

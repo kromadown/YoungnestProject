@@ -21,7 +21,7 @@ MonoBehaviour:
     text: 
     cue: 
   choices:
-  - text: Just in case, buy one. (Includes add-ons, 1500kr)
+  - text: Just in case, buy one. (Includes add-ons, 1,500kr)
     nextDialogue: {fileID: 0}
     rememberKey: insurance
     rememberValue: bought

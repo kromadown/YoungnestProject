@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 985cf5bdfcc6445d866bac4bd04e8ca6, type: 3}
+  m_Name: Chapter_2_NewLaptop
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu.ChapterData
+  id: ch2_laptop
+  displayName: The New Laptop
+  sceneName: Chapter 2
+  screenshot: {fileID: 0}
+  description: "Your friend is still sorry about the coffee, and Dad sends a message. You have a new laptop now. Will it be protected when something goes wrong?"
+  learningGoals:
+  - Keeping photos and receipts as evidence
+  - What to do after a theft
+  - How evidence affects your payout
+  unlockedByDefault: 0
+  summary:
+  - choiceKey: insurance_ch2
+    sentences:
+    - value: bought
+      sentence: You <b>bought home insurance</b> this time.
+      otherOption: Without it, the stolen laptop would not have been covered.
+    - value: none
+      sentence: You <b>didn't buy home insurance</b>.
+      otherOption: With insurance, the stolen laptop could have been covered.
+    sentenceIfNotChosen: 
+    otherOptionIfNotChosen: 
+  - choiceKey: evidence
+    sentences:
+    - value: taken
+      sentence: You <b>kept photos and the invoice</b>, so you got {ch2_payout}kr back.
+      otherOption: Without evidence, you would have waited longer and got less.
+    - value: none
+      sentence: You <b>didn't keep any evidence</b>, so you only got {ch2_payout}kr back.
+      otherOption: With photos and the invoice, you would have got the full amount quickly.
+    sentenceIfNotChosen: 
+    otherOptionIfNotChosen: 
+  objectives:
+  - objective: {fileID: 11400000, guid: 30dfe603a2954cebbba025edf3348506, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 765ba22c8a9c4558ad587f9883316785, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 5621599705cf4ffea148d6ada6ad5b3e, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 6677562c85da4f38965a8a90ab57f149, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: ec4cf29b3549406bb2a23f5b7469feb7, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: dc52077466f84142bb9ad9d314da6a80, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 6da1e636fcb74e338091ab9c98ce83cc, type: 2}
+    activeAtStart: 0

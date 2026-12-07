@@ -18,18 +18,12 @@ MonoBehaviour:
     text: My dad reminded me to get understand of the scope of home insurance and
       how to use it.
     cue: 
-  - speaker: '{player}'
-    text: I just bought a new laptop. Should I purchase new home insurance?
-    cue: 
-  - speaker: Friend
-    text: No need. As long as the total coverage amount is sufficient, this is already
-      included.
-    cue: 
-  - speaker: '{player}'
-    text: Okay.
-    cue: 
   choicePrompt:
     speaker: 
     text: 
     cue: 
-  choices: []
+  choices:
+  - text: Learn more about home insurance.
+    nextDialogue: {fileID: 0}
+    rememberKey: insurance_learn
+    rememberValue: true

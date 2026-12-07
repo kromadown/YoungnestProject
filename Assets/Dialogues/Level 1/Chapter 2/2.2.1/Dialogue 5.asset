@@ -15,8 +15,8 @@ MonoBehaviour:
   presentation: 0
   lines:
   - speaker: Friend
-    text: 'Don''t forget to have evidences. First of all, take photos of your new
-      laptop. '
+    text: Don't forget to leave evidences. First of all, take photos of your new
+      laptop.
     cue: 
   choicePrompt:
     speaker: 
@@ -26,8 +26,12 @@ MonoBehaviour:
   - text: I don't feel it's necessary.
     nextDialogue: {fileID: 0}
     rememberKey: evidence
-    rememberValue: taken
+    rememberValue: none
   - text: You are right.
     nextDialogue: {fileID: 0}
     rememberKey: evidence
-    rememberValue: none
+    rememberValue: taken
+  - text: Learn more about home insurance.
+    nextDialogue: {fileID: 0}
+    rememberKey: insurance_learn
+    rememberValue: true

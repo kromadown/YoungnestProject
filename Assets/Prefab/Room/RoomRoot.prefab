@@ -2502,7 +2502,7 @@ MonoBehaviour:
   day: 1
   dayFormat: Day {0}
   moneyText: {fileID: 4937725451056983343}
-  moneyFormat: '{0}kr'
+  moneyFormat: '{0:N0}kr'
 --- !u!1 &6036941141256166279
 GameObject:
   m_ObjectHideFlags: 0

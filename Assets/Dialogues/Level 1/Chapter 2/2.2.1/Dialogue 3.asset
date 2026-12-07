@@ -18,7 +18,7 @@ MonoBehaviour:
     text: I'm truly sorry!
     cue: 
   - speaker: '{player}'
-    text: Never mind and I'll get insurance next time.
+    text: Never mind and I'll get insurance this time.
     cue: 
   - speaker: 
     text: 'Phone notification: A message from Dad'

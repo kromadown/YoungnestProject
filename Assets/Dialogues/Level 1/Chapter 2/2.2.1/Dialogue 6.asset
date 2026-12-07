@@ -15,7 +15,7 @@ MonoBehaviour:
   presentation: 0
   lines:
   - speaker: Friend
-    text: And make sure to keep the invoice too.
+    text: And make sure to keep the invoice, too.
     cue: 
   choicePrompt:
     speaker: 

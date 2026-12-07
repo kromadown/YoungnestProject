@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f45293746be6dfd4393dc1d46671ef9a, type: 3}
+  m_Name: DadInsured
+  m_EditorClassIdentifier: Assembly-CSharp::PhoneMessageSequence
+  sender: {fileID: 11400000, guid: 510c5d5db06e484f9ac1a7773ed6bd0e, type: 2}
+  canRepeat: 0
+  messages:
+  - delayBeforeMessage: 0.25
+    text: "I heard from your mom about what happened. Don't worry too much, everyone goes through rough patches."
+  - delayBeforeMessage: 2
+    text: "Just make sure to get understand of the scope of home insurance and how to use it."
+  - delayBeforeMessage: 2
+    text: "Best of luck with your studies! Love you xxx"
+  followUpDialogue: {fileID: 0}
