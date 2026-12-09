@@ -1251,7 +1251,7 @@ GameObject:
   - component: {fileID: 1900000011}
   - component: {fileID: 1900000012}
   m_Layer: 0
-  m_Name: Chapter 1 Flow
+  m_Name: Chapter 3 Flow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
