@@ -241,6 +241,7 @@ namespace Story
                 laptopPhotoTarget.Photographed += OnPhotographed;
                 yield return new WaitUntil(() => photographed);
                 laptopPhotoTarget.Photographed -= OnPhotographed;
+                PressPhoneHome();
             }
 
             yield return Play(invoiceReminder);
@@ -361,6 +362,20 @@ namespace Story
 
             learnMore.Open();
             yield return new WaitUntil(() => !learnMore.IsOpen);
+        }
+
+        private static void PressPhoneHome()
+        {
+            var phone = FindFirstObjectByType<Phone.PhoneUIController>();
+            var document = phone != null ? phone.GetComponent<UnityEngine.UIElements.UIDocument>() : null;
+            var home = document != null && document.rootVisualElement != null
+                ? UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Button>(document.rootVisualElement, "HomeIndicator")
+                : null;
+            if (home == null) return;
+
+            using var press = UnityEngine.UIElements.NavigationSubmitEvent.GetPooled();
+            press.target = home;
+            home.SendEvent(press);
         }
 
         private void NextMorning()
