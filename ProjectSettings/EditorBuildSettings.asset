@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Chapter 2.unity
     guid: 6add05aac68e405982c6a3788532f71d
+  - enabled: 1
+    path: Assets/Scenes/Chapter 3.unity
+    guid: 91683287752e140eebe74385e7cea423
   - enabled: 0
     path: Assets/Scenes/JulianScene.unity
     guid: 7fc06dc808b6e8c4d9f11562bb532be6

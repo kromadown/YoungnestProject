@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 985cf5bdfcc6445d866bac4bd04e8ca6, type: 3}
+  m_Name: Chapter_3_TheFire
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu.ChapterData
+  id: ch3_fire
+  displayName: The Fire
+  sceneName: Chapter 3
+  screenshot: {fileID: 0}
+  description: "Your friend's home caught fire and the neighbours' homes were damaged too. Help your friend find out what their insurance covers and how to make a claim."
+  learningGoals:
+  - What liability insurance (ansvarsskydd) covers
+  - How to file a liability claim
+  unlockedByDefault: 0
+  summary:
+  - choiceKey: ch3_contract
+    sentences:
+    - value: low
+      sentence: 
+      otherOption: 
+    - value: mid_shopping
+      sentence: 
+      otherOption: 
+    - value: mid_liability
+      sentence: 
+      otherOption: 
+    - value: high
+      sentence: 
+      otherOption: 
+    sentenceIfNotChosen: 
+    otherOptionIfNotChosen: 
+  objectives:
+  - objective: {fileID: 11400000, guid: ccbaf0dcacbcf3145968075761321b9b, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 4e1454a163ad4e4f99a38e91d23986d9, type: 2}
+    activeAtStart: 0

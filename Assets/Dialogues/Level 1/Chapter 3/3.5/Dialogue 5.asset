@@ -18,7 +18,7 @@ MonoBehaviour:
     text: But how should I go about it?
     cue: 
   - speaker: '{player}'
-    text: ' I will send you the steps.'
+    text: I will send you the steps.
     cue: 
   choicePrompt:
     speaker: 

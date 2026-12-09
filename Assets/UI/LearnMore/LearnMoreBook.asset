@@ -107,3 +107,18 @@ MonoBehaviour:
     - chapter: 2
       title: "How to file a theft claim"
       body: "1. Call the police and get your <i>anm\u00e4lningsnummer</i>. Don't touch anything before they arrive if possible.\n2. Photograph the scene \u2014 broken locks, windows, the room \u2014 before cleaning up.\n3. Make a list of stolen items: description, brand, model, serial number, and roughly when and where you bought each.\n4. Find receipts, bank statements, photos or box numbers as proof of value.\n5. Contact your insurer and submit the claim with the report number, photos and list."
+  - title: "After Damage to Someone Else (Ansvarsskydd)"
+    subtitle: "What to do in the first hours \u2014 and how insurance pays you back."
+    entries:
+    - chapter: 3
+      title: "What is it?"
+      body: "If you accidentally injure someone or damage someone else's property, your hemf\u00f6rs\u00e4kring's liability cover (ansvarsskydd) can pay the claim \u2014 but only if the damage was caused by negligence and you report it properly. The crucial thing: don't admit fault or promise payment at the scene. The insurer decides whether you are liable and handles the claim for you. Liability limits are high \u2014 typically 5\u201310 million kr."
+    - chapter: 3
+      title: "\u221a What IS covered"
+      body: "\u2022 Fire or water damage you negligently cause to a neighbour's home\n\u2022 Damage to a landlord's fixtures through carelessness (as a tenant you are liable under the Land Code, Jordabalken 12:24)\n\u2022 Injury to another person \u2014 bumping into someone, a dog bite, a bicycle accident\n\u2022 Damage you cause while visiting someone else's home\n\u2022 Your family members and pets, if they fall within the policy's household definition\n\u2022 Legal costs \u2014 the insurer also helps you reject claims that are not your fault\n\u2022 Costs you paid yourself, if liability is accepted"
+    - chapter: 3
+      title: "\u00d7 What is NOT covered"
+      body: "\u2022 Damage you cause intentionally (upps\u00e5t) \u2014 including arson\n\u2022 Your own belongings, or those of people living in your household\n\u2022 Pure accidents with no negligence \u2014 under Swedish law (Skadest\u00e5ndslagen 2:1) there may be no legal liability to pay at all\n\u2022 Gross negligence, where the payout can be reduced (neds\u00e4ttning)\n\u2022 Damage above the liability limit\n\u2022 Your deductible\n\u2022 Vehicle accidents \u2014 these go through car insurance\n\u2022 Damage from renovation or business activity \u2014 usually needs separate cover"
+    - chapter: 3
+      title: "How to file a liability claim"
+      body: "1. Make sure everyone is safe \u2014 call 112 if anyone is injured, and limit further damage if you can do so safely.\n2. Don't admit liability or promise to pay \u2014 take the other party's name, contact details and any witness details instead.\n3. Photograph the damage and the scene \u2014 both your place and the neighbour's \u2014 before anything is repaired or cleaned up.\n4. Notify your insurer as soon as possible \u2014 they need to know before you agree to anything with the claimant.\n5. Hand the claim over \u2014 pass on the other party's details, photos and any demand for compensation. The insurer assesses liability and negotiates directly.\n6. Keep receipts for anything you paid yourself \u2014 you may be reimbursed once liability is accepted."

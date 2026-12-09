@@ -29,6 +29,7 @@ namespace LearnMore
         private readonly List<int> _tabPages = new();
         private readonly List<LearnMoreEntryView> _views = new();
         private int _page;
+        private bool _showing;
 
         public event Action Closed;
 
@@ -76,10 +77,13 @@ namespace LearnMore
         {
             if (!IsOpen) return;
 
+            if (_showing) MarkSeen(_page);
+            _showing = false;
             popup.SetActive(false);
             Closed?.Invoke();
         }
 
+        [ContextMenu("Reset Seen")]
         public void ResetSeen()
         {
             if (book != null)
@@ -92,9 +96,11 @@ namespace LearnMore
         {
             if (book == null || book.Pages.Count == 0) return;
 
-            _page = Mathf.Clamp(index, 0, book.Pages.Count - 1);
-            if (!IsVisible(_page)) _page = FirstVisiblePage();
-            MarkSeen(_page);
+            index = Mathf.Clamp(index, 0, book.Pages.Count - 1);
+            if (!IsVisible(index)) index = FirstVisiblePage();
+            if (_showing && index != _page) MarkSeen(_page);
+            _page = index;
+            _showing = true;
             for (int i = 0; i < _tabs.Count; i++)
             {
                 _tabs[i].SetSelected(_tabPages[i] == _page);
