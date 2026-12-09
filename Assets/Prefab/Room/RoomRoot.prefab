@@ -1800,8 +1800,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
-  sortWith: {fileID: 0}
-  offset: 0
+  sortWith: {fileID: 778244969849704930}
+  alsoBelow:
+  - {fileID: 2163764287751858895}
+  offset: -1
   precision: 100
 --- !u!1 &4831790828967040646
 GameObject:
@@ -3315,8 +3317,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
-  sortWith: {fileID: 0}
-  offset: 0
+  sortWith: {fileID: 778244969849704930}
+  alsoBelow:
+  - {fileID: 2163764287751858895}
+  offset: -5
   precision: 100
 --- !u!1 &8376277241879075776
 GameObject:
