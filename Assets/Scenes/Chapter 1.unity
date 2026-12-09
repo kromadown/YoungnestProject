@@ -1079,7 +1079,6 @@ MonoBehaviour:
   insuranceBought: {fileID: 11400000, guid: c2564ac9c70b48bfa0a862c5a4226985, type: 2}
   insuranceSkipped: {fileID: 11400000, guid: 0fdd3fb213874b0f942c569ac61c6c72, type: 2}
   learnMore: {fileID: 1924953311}
-  learnMoreUrl: https://jessiehungyolo.github.io/youngnest-docs/home-insurance.html
   knockDelay: 3
   knock: {fileID: 11400000, guid: 3531f54fcef80044d9ad4d4d9fc11860, type: 2}
   door: {fileID: 1900000004}

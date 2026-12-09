@@ -37,7 +37,6 @@ namespace Story
         [SerializeField] private DialogueData insuranceBought;
         [SerializeField] private DialogueData insuranceSkipped;
         [SerializeField] private LearnMorePopup learnMore;
-        [SerializeField] private string learnMoreUrl = "https://jessiehungyolo.github.io/youngnest-docs/home-insurance.html";
 
         [Header("1.2 A Friend Arrives with Coffee")]
         [SerializeField, Min(0)] private float knockDelay = 3f;
@@ -241,14 +240,10 @@ namespace Story
 
         private IEnumerator OpenLearnMore()
         {
-            if (learnMore != null)
-            {
-                learnMore.Open();
-                yield return new WaitUntil(() => !learnMore.IsOpen);
-                yield break;
-            }
+            if (learnMore == null) yield break;
 
-            if (!string.IsNullOrWhiteSpace(learnMoreUrl)) Application.OpenURL(learnMoreUrl);
+            learnMore.Open();
+            yield return new WaitUntil(() => !learnMore.IsOpen);
         }
 
         private IEnumerator AskInsurance()

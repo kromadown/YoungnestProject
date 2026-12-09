@@ -63,6 +63,14 @@ namespace Room.Interaction
             if (!on && !hovered) sr.color = originalColor;
         }
 
+        public string ClickText => clickText;
+
+        public void SetClickText(string text)
+        {
+            clickText = text;
+            if (dialogue != null) SetText(dialogue, clickText ?? "");
+        }
+
         public void AppendClickText(string extra)
         {
             clickText = string.IsNullOrWhiteSpace(clickText) ? extra : $"{clickText.TrimEnd()} {extra}";

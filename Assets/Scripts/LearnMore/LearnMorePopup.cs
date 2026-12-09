@@ -26,6 +26,7 @@ namespace LearnMore
         [SerializeField] private LearnMoreEntryView entryTemplate;
 
         private readonly List<LearnMoreTab> _tabs = new();
+        private readonly List<int> _tabPages = new();
         private readonly List<LearnMoreEntryView> _views = new();
         private int _page;
 
@@ -84,7 +85,7 @@ namespace LearnMore
             if (book != null)
                 for (int i = 0; i < book.Pages.Count; i++) PlayerPrefs.DeleteKey(SeenKeyPrefix + i);
             RefreshDot();
-            for (int i = 0; i < _tabs.Count; i++) _tabs[i].SetNew(IsUnseen(i));
+            for (int i = 0; i < _tabs.Count; i++) _tabs[i].SetNew(IsUnseen(_tabPages[i]));
         }
 
         public void ShowPage(int index)
@@ -92,11 +93,12 @@ namespace LearnMore
             if (book == null || book.Pages.Count == 0) return;
 
             _page = Mathf.Clamp(index, 0, book.Pages.Count - 1);
+            if (!IsVisible(_page)) _page = FirstVisiblePage();
             MarkSeen(_page);
             for (int i = 0; i < _tabs.Count; i++)
             {
-                _tabs[i].SetSelected(i == _page);
-                _tabs[i].SetNew(IsUnseen(i));
+                _tabs[i].SetSelected(_tabPages[i] == _page);
+                _tabs[i].SetNew(IsUnseen(_tabPages[i]));
             }
 
             var page = book.Pages[_page];
@@ -131,16 +133,20 @@ namespace LearnMore
         {
             foreach (var tab in _tabs) Destroy(tab.gameObject);
             _tabs.Clear();
+            _tabPages.Clear();
             if (book == null || tabTemplate == null || tabBar == null) return;
 
             for (int i = 0; i < book.Pages.Count; i++)
             {
+                if (!IsVisible(i)) continue;
+
                 int index = i;
                 var page = book.Pages[i];
                 var tab = Instantiate(tabTemplate, tabBar);
                 tab.gameObject.SetActive(true);
                 tab.Setup(page.title, IsUnseen(i), () => ShowPage(index));
                 _tabs.Add(tab);
+                _tabPages.Add(i);
             }
         }
 
@@ -152,6 +158,19 @@ namespace LearnMore
                 Destroy(view.gameObject);
             }
             _views.Clear();
+        }
+
+        private bool IsVisible(int page)
+        {
+            return book != null && page >= 0 && page < book.Pages.Count &&
+                   book.Pages[page].entries.Exists(e => e.chapter <= currentChapter);
+        }
+
+        private int FirstVisiblePage()
+        {
+            for (int i = 0; i < book.Pages.Count; i++)
+                if (IsVisible(i)) return i;
+            return 0;
         }
 
         private bool IsUnseen(int page)

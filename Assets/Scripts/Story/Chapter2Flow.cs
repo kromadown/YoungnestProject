@@ -10,8 +10,10 @@ using Phone.Objectives;
 using Player;
 using Room.Interaction;
 using Room.Movement;
-using Transitions;
+using Room.UI;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Story
 {
@@ -39,8 +41,8 @@ namespace Story
         [Header("Opening")]
         [SerializeField, Min(0)] private float startDelay = 1f;
         [SerializeField] private GameObject friend;
-        [SerializeField] private DialogueData knock;
-        [SerializeField] private DialogueData friendArrives;
+        [SerializeField] private Vector2 playerTablePosition = new(1f, -1.35f);
+        [SerializeField] private Vector2 friendTablePosition = new(-0.4f, -1.7f);
         [SerializeField] private DialogueData openingUninsured;
         [SerializeField] private DialogueData openingInsured;
         [SerializeField] private string dadMessageCue = "dad_message";
@@ -59,7 +61,6 @@ namespace Story
         [SerializeField] private DialogueData dadReminderInsured;
         [SerializeField] private DialogueData alreadyCovered;
         [SerializeField] private LearnMorePopup learnMore;
-        [SerializeField] private string learnMoreUrl = "https://jessiehungyolo.github.io/youngnest-docs/home-insurance.html";
 
         [Header("Evidence")]
         [SerializeField] private DialogueData evidenceChoice;
@@ -74,10 +75,15 @@ namespace Story
         [SerializeField] private string friendLeavesCue = "friend_leaves";
         [SerializeField] private DialogueData goodnight;
         [SerializeField] private Interactable bed;
+        [SerializeField] private Transform wakeUpPoint;
+        [SerializeField] private string nextDayText = "Next day";
+        [SerializeField, Min(0)] private float nextDaySeconds = 2.5f;
+        [SerializeField, Min(0.01f)] private float nextDayFadeSeconds = 0.5f;
 
         [Header("Next Morning")]
         [SerializeField] private GameObject laptop;
         [SerializeField] private GameObject messyDesk;
+        [SerializeField] private GameObject[] hideNextMorning;
         [SerializeField] private DialogueData morning;
 
         [Header("Endings")]
@@ -136,13 +142,12 @@ namespace Story
                 var found = FindFirstObjectByType<FriendAppearance>(FindObjectsInactive.Include);
                 if (found != null) friend = found.gameObject;
             }
-            if (friend != null) friend.SetActive(false);
+            if (friend != null) friend.SetActive(true);
+            PlaceAtTable();
+            SetDay(1);
+            if (learnMore != null) learnMore.SetChapter(1);
 
             yield return new WaitForSeconds(startDelay);
-
-            yield return Play(knock);
-            if (friend != null) friend.SetActive(true);
-            yield return Play(friendArrives);
 
             DialogueManager.CueFired += OnCue;
             yield return Play(_wasInsured ? openingInsured : openingUninsured);
@@ -176,12 +181,21 @@ namespace Story
             yield return Play(goodnight);
 
             ActivateObjective(sleepObjective);
-            if (bed != null) bed.SetPulse(true);
+            string bedText = bed != null ? bed.ClickText : null;
+            if (bed != null)
+            {
+                bed.SetClickText(null);
+                bed.SetPulse(true);
+            }
             yield return WaitForClick(bed);
-            if (bed != null) bed.SetPulse(false);
+            if (bed != null)
+            {
+                bed.SetPulse(false);
+                bed.SetClickText(bedText);
+            }
             CompleteObjective(sleepObjective);
 
-            yield return FadeOutIn(NextMorning);
+            yield return NextDayScreen(NextMorning);
 
             yield return Play(morning);
 
@@ -343,21 +357,48 @@ namespace Story
 
         private IEnumerator OpenLearnMore()
         {
-            if (learnMore != null)
-            {
-                learnMore.SetChapter(2);
-                learnMore.Open();
-                yield return new WaitUntil(() => !learnMore.IsOpen);
-                yield break;
-            }
+            if (learnMore == null) yield break;
 
-            if (!string.IsNullOrWhiteSpace(learnMoreUrl)) Application.OpenURL(learnMoreUrl);
+            learnMore.Open();
+            yield return new WaitUntil(() => !learnMore.IsOpen);
         }
 
         private void NextMorning()
         {
+            SetDay(2);
+            var player = FindFirstObjectByType<PlayerAppearance>();
+            var playerMover = player != null ? player.GetComponent<PlayerMover>() : null;
+            if (playerMover != null && wakeUpPoint != null)
+            {
+                var point = wakeUpPoint.position;
+                playerMover.transform.position = new Vector3(point.x, point.y, playerMover.transform.position.z);
+                playerMover.FaceTowards(playerMover.transform.position + Vector3.down);
+            }
             if (laptop != null) laptop.SetActive(false);
             if (messyDesk != null) messyDesk.SetActive(true);
+            if (hideNextMorning == null) return;
+            foreach (var target in hideNextMorning)
+                if (target != null) target.SetActive(false);
+        }
+
+        private void PlaceAtTable()
+        {
+            var player = FindFirstObjectByType<PlayerAppearance>();
+            var playerMover = player != null ? player.GetComponent<PlayerMover>() : null;
+            var friendMover = friend != null ? friend.GetComponent<PlayerMover>() : null;
+            if (playerMover != null) playerMover.transform.position = InRoom(playerMover, playerTablePosition);
+            if (friendMover != null) friendMover.transform.position = InRoom(friendMover, friendTablePosition);
+            if (playerMover != null && friendMover != null)
+            {
+                playerMover.FaceTowards(friendMover.transform.position);
+                friendMover.FaceTowards(playerMover.transform.position);
+            }
+        }
+
+        private static Vector3 InRoom(PlayerMover mover, Vector2 roomPosition)
+        {
+            var room = mover.transform.parent;
+            return room != null ? room.TransformPoint(roomPosition) : (Vector3)roomPosition;
         }
 
         private void FriendLeaves()
@@ -411,16 +452,58 @@ namespace Story
             return copy;
         }
 
-        private static IEnumerator FadeOutIn(Action whileHidden)
+        private IEnumerator NextDayScreen(Action whileHidden)
         {
-            bool done = false;
-            SceneFader.FadeOutIn(() =>
+            var root = new GameObject("NextDayScreen", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup), typeof(GraphicRaycaster));
+            var canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 999;
+            var group = root.GetComponent<CanvasGroup>();
+            group.alpha = 0f;
+
+            var background = new GameObject("Background", typeof(RectTransform), typeof(Image));
+            background.transform.SetParent(root.transform, false);
+            Stretch((RectTransform)background.transform);
+            background.GetComponent<Image>().color = Color.black;
+
+            var label = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            label.transform.SetParent(root.transform, false);
+            Stretch((RectTransform)label.transform);
+            var text = label.GetComponent<TextMeshProUGUI>();
+            text.text = nextDayText;
+            text.fontSize = 64;
+            text.color = Color.white;
+            text.alignment = TextAlignmentOptions.Center;
+
+            yield return FadeGroup(group, 0f, 1f);
+            whileHidden?.Invoke();
+            yield return new WaitForSecondsRealtime(nextDaySeconds);
+            yield return FadeGroup(group, 1f, 0f);
+            Destroy(root);
+        }
+
+        private IEnumerator FadeGroup(CanvasGroup group, float from, float to)
+        {
+            for (float t = 0f; t < nextDayFadeSeconds; t += Time.unscaledDeltaTime)
             {
-                whileHidden?.Invoke();
-                done = true;
-            });
-            yield return new WaitUntil(() => done);
-            yield return new WaitWhile(() => SceneFader.IsFading);
+                group.alpha = Mathf.Lerp(from, to, t / nextDayFadeSeconds);
+                yield return null;
+            }
+            group.alpha = to;
+        }
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+        }
+
+        private static void SetDay(int day)
+        {
+            var hud = FindFirstObjectByType<RoomHUD>();
+            if (hud != null) hud.SetDay(day);
         }
 
         private static IEnumerator WaitForClick(Interactable target)
