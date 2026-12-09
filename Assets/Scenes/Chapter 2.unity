@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 116609964}
   - component: {fileID: 116609965}
+  - component: {fileID: 116609966}
   m_Layer: 0
   m_Name: Paper_6
   m_TagString: Untagged
@@ -210,6 +211,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &116609966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116609963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
 --- !u!1 &203844586
 GameObject:
   m_ObjectHideFlags: 0
@@ -347,6 +364,7 @@ GameObject:
   m_Component:
   - component: {fileID: 251558204}
   - component: {fileID: 251558205}
+  - component: {fileID: 251558206}
   m_Layer: 0
   m_Name: Paper_4
   m_TagString: Untagged
@@ -428,6 +446,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &251558206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251558203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
 --- !u!4 &343794723 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6361804903730874519, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
@@ -794,6 +828,10 @@ PrefabInstance:
       propertyPath: day
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5347758459784508769, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 333
+      objectReference: {fileID: 0}
     - target: {fileID: 6361804903730874519, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.7
@@ -833,6 +871,18 @@ PrefabInstance:
     - target: {fileID: 6361804903730874519, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7467562560260668405, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 332
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376281899174467278, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 334
+      objectReference: {fileID: 0}
+    - target: {fileID: 8691645857100077326, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 336
       objectReference: {fileID: 0}
     - target: {fileID: 9022101727097427253, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: m_Name
@@ -1031,6 +1081,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1132263636}
   - component: {fileID: 1132263637}
+  - component: {fileID: 1132263638}
   m_Layer: 0
   m_Name: Paper_2
   m_TagString: Untagged
@@ -1112,6 +1163,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1132263638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1132263635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
 --- !u!1001 &1132738313
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1419,6 +1486,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1596391484}
   - component: {fileID: 1596391485}
+  - component: {fileID: 1596391486}
   m_Layer: 0
   m_Name: Paper_3
   m_TagString: Untagged
@@ -1500,6 +1568,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1596391486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596391483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
+--- !u!212 &1608685256 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 7467562560260668405, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+  m_PrefabInstance: {fileID: 766166168}
+  m_PrefabAsset: {fileID: 0}
 --- !u!20 &1749747232 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 3270466239946617619, guid: e5db471e6d4f5a447b81f56e21e5fd84, type: 3}
@@ -1599,6 +1688,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1900000002}
+  alsoBelow: []
   offset: 1
   precision: 100
 --- !u!60 &1853734430
@@ -1948,6 +2038,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1922024940}
   - component: {fileID: 1922024941}
+  - component: {fileID: 1922024942}
   m_Layer: 0
   m_Name: Paper_1
   m_TagString: Untagged
@@ -2029,6 +2120,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1922024942
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922024939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
 --- !u!1001 &1924953077
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2449,6 +2556,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2067383792}
   - component: {fileID: 2067383793}
+  - component: {fileID: 2067383794}
   m_Layer: 0
   m_Name: Paper_5
   m_TagString: Untagged
@@ -2530,6 +2638,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2067383794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2067383791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
 --- !u!1 &2090480639
 GameObject:
   m_ObjectHideFlags: 0
@@ -2540,6 +2664,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2090480640}
   - component: {fileID: 2090480641}
+  - component: {fileID: 2090480642}
   m_Layer: 0
   m_Name: Paper_7
   m_TagString: Untagged
@@ -2621,6 +2746,22 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2090480642
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090480639}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
+  sortWith: {fileID: 1608685256}
+  alsoBelow: []
+  offset: 0
+  precision: 100
 --- !u!1001 &2744207347644340973
 PrefabInstance:
   m_ObjectHideFlags: 0
