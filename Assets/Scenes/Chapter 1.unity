@@ -246,6 +246,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!114 &266391926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 333826649}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e45583b21a724bc181f9114e1c3e266a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Phone.CameraApp.PhotoTarget
+  targetRenderer: {fileID: 1900000002}
+  highlightColor: {r: 0, g: 0, b: 0, a: 0}
+--- !u!1 &333826649 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8376277241879075776, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+  m_PrefabInstance: {fileID: 766166168}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &358873513
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -591,6 +610,10 @@ PrefabInstance:
       propertyPath: clickText
       value: My new laptop bought for 15,000kr.
       objectReference: {fileID: 0}
+    - target: {fileID: 5347758459784508769, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 212
+      objectReference: {fileID: 0}
     - target: {fileID: 6361804903730874519, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.7
@@ -631,6 +654,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7467562560260668405, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 211
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376281899174467278, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 213
+      objectReference: {fileID: 0}
+    - target: {fileID: 8691645857100077326, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      propertyPath: m_SortingOrder
+      value: 215
+      objectReference: {fileID: 0}
     - target: {fileID: 9022101727097427253, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       propertyPath: m_Name
       value: RoomRoot
@@ -639,6 +674,9 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8376277241879075776, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 266391926}
     - targetCorrespondingSourceObject: {fileID: 1357712838864643782, guid: 15aad6e2fad544f5693141b28de56901, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1900000006}
@@ -1077,6 +1115,9 @@ MonoBehaviour:
   insuranceChoice: {fileID: 11400000, guid: 3d22bf9c39627f24c9ac30c2c3901888, type: 2}
   insurancePrice: 1500
   insuranceBought: {fileID: 11400000, guid: c2564ac9c70b48bfa0a862c5a4226985, type: 2}
+  laptopPhotoTarget: {fileID: 266391926}
+  invoiceReminder: {fileID: 11400000, guid: 1b38de00e30f4c14a4a295b9423973ce, type: 2}
+  allSet: {fileID: 11400000, guid: 5d16480ed6d04764a349d301e5b9f778, type: 2}
   insuranceSkipped: {fileID: 11400000, guid: 0fdd3fb213874b0f942c569ac61c6c72, type: 2}
   learnMore: {fileID: 1924953311}
   knockDelay: 3
@@ -1391,7 +1432,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5038761892204254635, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -52
+      value: -51.99994
       objectReference: {fileID: 0}
     - target: {fileID: 8774703305038065310, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_Name

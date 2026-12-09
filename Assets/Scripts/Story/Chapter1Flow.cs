@@ -1,9 +1,12 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Globalization;
 using Dialogue;
 using LearnMore;
 using MiniGames;
 using Phone;
+using Phone.CameraApp;
 using Phone.InsuranceApp;
 using Phone.Messages;
 using Phone.Objectives;
@@ -35,6 +38,9 @@ namespace Story
         [SerializeField] private DialogueData insuranceChoice;
         [SerializeField, Min(0)] private int insurancePrice = 1500;
         [SerializeField] private DialogueData insuranceBought;
+        [SerializeField] private PhotoTarget laptopPhotoTarget;
+        [SerializeField] private DialogueData invoiceReminder;
+        [SerializeField] private DialogueData allSet;
         [SerializeField] private DialogueData insuranceSkipped;
         [SerializeField] private LearnMorePopup learnMore;
 
@@ -261,7 +267,8 @@ namespace Story
 
             var choicesOnly = ChoicesOnly(insuranceChoice);
             manager.ChoiceMade += OnChoice;
-            yield return Play(insuranceChoice);
+            yield return ReadLearnMoreFirst(insuranceChoice);
+            wantsLearnMore = false;
             while (picked == null)
             {
                 if (wantsLearnMore)
@@ -286,7 +293,55 @@ namespace Story
             if (!PlayerProfile.TrySpend(insurancePrice))
                 Debug.LogWarning($"Bought insurance but the wallet has only {PlayerProfile.Money}.", this);
             yield return Play(insuranceBought);
+            yield return WaitForLaptopPhoto();
+            yield return Play(invoiceReminder);
             yield return PlayInvoiceMinigame();
+            yield return Play(allSet);
+        }
+
+        private IEnumerator ReadLearnMoreFirst(DialogueData dialogue)
+        {
+            var learnMoreOnly = Instantiate(dialogue);
+            var list = new ChoiceList();
+            foreach (var choice in dialogue.Choices)
+                if (choice.rememberKey == LearnMoreKey) list.choices.Add(choice);
+            JsonUtility.FromJsonOverwrite(JsonUtility.ToJson(list), learnMoreOnly);
+            yield return Play(learnMoreOnly);
+            Destroy(learnMoreOnly);
+
+            if (list.choices.Count > 0) yield return OpenLearnMore();
+        }
+
+        [Serializable]
+        private class ChoiceList
+        {
+            public List<DialogueChoice> choices = new();
+        }
+
+        private IEnumerator WaitForLaptopPhoto()
+        {
+            if (laptopPhotoTarget == null) yield break;
+
+            bool photographed = false;
+            void OnPhotographed() => photographed = true;
+            laptopPhotoTarget.Photographed += OnPhotographed;
+            yield return new WaitUntil(() => photographed);
+            laptopPhotoTarget.Photographed -= OnPhotographed;
+            PressPhoneHome();
+        }
+
+        private static void PressPhoneHome()
+        {
+            var phone = FindFirstObjectByType<PhoneUIController>();
+            var document = phone != null ? phone.GetComponent<UnityEngine.UIElements.UIDocument>() : null;
+            var home = document != null && document.rootVisualElement != null
+                ? UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Button>(document.rootVisualElement, "HomeIndicator")
+                : null;
+            if (home == null) return;
+
+            using var press = UnityEngine.UIElements.NavigationSubmitEvent.GetPooled();
+            press.target = home;
+            home.SendEvent(press);
         }
 
         private static DialogueData ChoicesOnly(DialogueData dialogue)
