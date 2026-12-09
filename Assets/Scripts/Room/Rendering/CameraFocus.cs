@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Room.Rendering
 {
@@ -9,6 +10,7 @@ namespace Room.Rendering
         [SerializeField, Min(0.01f)] float duration = 0.6f;
 
         Camera cam;
+        UIDocument phoneDocument;
         Coroutine moving;
         Vector3 returnPosition;
         float returnSize;
@@ -29,7 +31,8 @@ namespace Room.Rendering
             }
 
             IsFocusing = true;
-            MoveTo(new Vector3(point.x, point.y, returnPosition.z), size, false);
+            float shift = (0.5f - VisibleCenterX()) * 2f * size * cam.aspect;
+            MoveTo(new Vector3(point.x + shift, point.y, returnPosition.z), size, false);
         }
 
         public void Release()
@@ -37,6 +40,28 @@ namespace Room.Rendering
             if (!IsFocusing) return;
 
             MoveTo(returnPosition, returnSize, true);
+        }
+
+        float VisibleCenterX()
+        {
+            if (Screen.height > Screen.width) return 0.5f;
+
+            if (phoneDocument == null)
+            {
+                var phone = FindFirstObjectByType<Phone.PhoneUIController>();
+                if (phone != null) phoneDocument = phone.GetComponent<UIDocument>();
+            }
+            if (phoneDocument == null || phoneDocument.rootVisualElement == null) return 0.5f;
+
+            var root = phoneDocument.rootVisualElement;
+            var frame = root.Q<VisualElement>("PhoneFrame");
+            if (frame == null || frame.resolvedStyle.display == DisplayStyle.None) return 0.5f;
+
+            float width = root.worldBound.width;
+            float left = frame.worldBound.xMin;
+            if (width <= 0f || float.IsNaN(left) || left <= 0f) return 0.5f;
+
+            return Mathf.Clamp01(left / width) * 0.5f;
         }
 
         void MoveTo(Vector3 position, float size, bool releaseAtEnd)
