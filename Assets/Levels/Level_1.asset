@@ -15,3 +15,5 @@ MonoBehaviour:
   displayName: Moving out
   chapters:
   - {fileID: 11400000, guid: fb2735e7b6874154876c652b1e2d54e5, type: 2}
+  - {fileID: 11400000, guid: 0cd83ee0e05e482d93870d638f4d9296, type: 2}
+  - {fileID: 11400000, guid: ec7cdcfee56f482fa46b558fe1c78d8c, type: 2}

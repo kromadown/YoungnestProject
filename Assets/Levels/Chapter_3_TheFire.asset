@@ -18,24 +18,33 @@ MonoBehaviour:
   screenshot: {fileID: 0}
   description: "Your friend's home caught fire and the neighbours' homes were damaged too. Help your friend find out what their insurance covers and how to make a claim."
   learningGoals:
-  - What liability insurance (ansvarsskydd) covers
+  - What liability insurance covers (damage you cause to others)
+  - Reading a policy (exclusions, deductible and coverage limit)
+  - Your duties as a policyholder
   - How to file a liability claim
   unlockedByDefault: 0
   summary:
   - choiceKey: ch3_contract
     sentences:
     - value: low
-      sentence: 
-      otherOption: 
+      sentence: You <b>chose the low-cost plan</b>.
+      otherOption: It covers the basics, including liability, but not personal accidents.
     - value: mid_shopping
-      sentence: 
-      otherOption: 
+      sentence: You <b>chose the plan with shopping insurance</b>.
+      otherOption: It adds cover for new things you buy, like accidental damage and theft.
     - value: mid_liability
-      sentence: 
-      otherOption: 
+      sentence: You <b>chose the plan with liability insurance</b>.
+      otherOption: It covers injuries and damage you cause to others, like your friend's fire.
     - value: high
-      sentence: 
-      otherOption: 
+      sentence: You <b>chose the full-cover plan</b>.
+      otherOption: It costs the most, but covers your home, things and liability against almost everything.
+    sentenceIfNotChosen: 
+    otherOptionIfNotChosen: 
+  - choiceKey: chapter3
+    sentences:
+    - value: done
+      sentence: You <b>helped your friend file a liability claim</b>.
+      otherOption: Their liability insurance covers the damage to the neighbours' homes.
     sentenceIfNotChosen: 
     otherOptionIfNotChosen: 
   objectives:

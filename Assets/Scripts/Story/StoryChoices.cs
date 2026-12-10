@@ -41,6 +41,19 @@ namespace Story
             Changed?.Invoke(key, value ?? "");
         }
 
+        // Forgets one remembered choice, e.g. a chapter's own choices when it is replayed.
+        public static void Forget(string key)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+
+            PlayerPrefs.DeleteKey(KeyPrefix + key);
+
+            var keys = LoadKeys();
+            if (keys.Remove(key)) PlayerPrefs.SetString(KeyListKey, string.Join("|", keys));
+
+            PlayerPrefs.Save();
+        }
+
         // Forgets every remembered choice, e.g. when starting a new game.
         public static void ClearAll()
         {

@@ -31,6 +31,7 @@ namespace Story
         private const string Chapter1InsuranceKey = "insurance";
         private const string InsuranceKey = "insurance_ch2";
         private const string EvidenceKey = "evidence";
+        private const string PayoutKey = "ch2_payout";
         private const string LearnMoreKey = "insurance_learn";
         private const string Bought = "bought";
         private const string Kept = "taken";
@@ -136,6 +137,12 @@ namespace Story
 
         private IEnumerator Run()
         {
+            // Start from a clean slate on a replay, so the Chapter Complete screen
+            // doesn't show an answer from the last time this chapter was played.
+            StoryChoices.Forget(InsuranceKey);
+            StoryChoices.Forget(EvidenceKey);
+            StoryChoices.Forget(PayoutKey);
+
             _wasInsured = chapter1Result == Chapter1Result.FromSave
                 ? StoryChoices.Is(Chapter1InsuranceKey, Bought)
                 : chapter1Result == Chapter1Result.Insured;
@@ -623,7 +630,7 @@ namespace Story
             PlayerProfile.AddMoney(payout);
             
             StoryChoices.Set(
-                "ch2_payout", 
+                PayoutKey, 
                 payout.ToString("N0", 
                     System.Globalization.CultureInfo.InvariantCulture)
                 );

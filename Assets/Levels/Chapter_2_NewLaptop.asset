@@ -19,9 +19,9 @@ MonoBehaviour:
   description: Your friend is still sorry about the coffee, and Dad sends a message.
     You have a new laptop now. Will it be protected when something goes wrong?
   learningGoals:
-  - Keeping photos and receipts as evidence
-  - What to do after a theft
-  - How evidence affects your payout
+  - New things you buy are covered, up to your policy's limit
+  - What to do after a theft (police first, then your insurer)
+  - How photos and the invoice affect your payout
   unlockedByDefault: 0
   summary:
   - choiceKey: insurance_ch2
@@ -30,22 +30,19 @@ MonoBehaviour:
       sentence: You <b>bought home insurance</b> this time.
       otherOption: Without it, the stolen laptop would not have been covered.
     - value: none
-      sentence: You <b>didn't buy home insurance</b>.
-      otherOption: With insurance, the stolen laptop could have been covered.
-    sentenceIfNotChosen: 
-    otherOptionIfNotChosen: 
+      sentence: You <b>skipped home insurance</b> again.
+      otherOption: With it, you could have got up to 13,500kr back.
+    sentenceIfNotChosen: You <b>already had home insurance</b>.
+    otherOptionIfNotChosen: Your new laptop was covered from the day you bought it.
   - choiceKey: evidence
     sentences:
     - value: taken
-      sentence: You <b>kept photos and the invoice</b>, so you got {ch2_payout}kr
-        back.
-      otherOption: Without evidence, you would have waited longer and got less.
+      sentence: You <b>kept a photo and the invoice</b>, so you got {ch2_payout}kr back.
+      otherOption: Without them, you would have got only 7,500kr.
     - value: none
-      sentence: You <b>didn't keep any evidence</b>, so you only got {ch2_payout}kr
-        back.
-      otherOption: With photos and the invoice, you would have got the full amount
-        quickly.
-    sentenceIfNotChosen: 
+      sentence: You <b>didn't keep a photo or the invoice</b>, so you only got {ch2_payout}kr back.
+      otherOption: With them, you would have got 13,500kr.
+    sentenceIfNotChosen: You had no insurance, so <b>you got nothing back</b> for the stolen laptop.
     otherOptionIfNotChosen: 
   objectives:
   - objective: {fileID: 11400000, guid: 30dfe603a2954cebbba025edf3348506, type: 2}
