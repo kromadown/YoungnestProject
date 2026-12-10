@@ -35,11 +35,32 @@ namespace Phone.Objectives
         [Tooltip("Only used for testing in the editor.")]
         [SerializeField] private ChapterData chapterForTesting;
 
+        [Header("Display settings")] 
+        [SerializeField, Min(0)] private int maxCompletedObjectives = 2;
+
         public event Action ObjectivesChanged;
         
         private readonly List<ObjectiveProgress> _objectives = new();
         
+        private readonly Queue<ObjectiveProgress> _visibleCompletedObjectives = new();
+        
         public IReadOnlyList<ObjectiveProgress> Objectives => _objectives;
+
+        public IEnumerable<ObjectiveProgress> VisibleObjectives
+        {
+            get
+            {
+                foreach (var objective in _objectives)
+                {
+                    if (objective.Status == ObjectiveStatus.Active ||
+                        _visibleCompletedObjectives.Contains(objective))
+                    {
+                        yield return objective;
+                    }
+                }
+            }
+        }
+        
         public ChapterData CurrentChapter { get; private set; }
 
         private void Awake()
@@ -69,6 +90,7 @@ namespace Phone.Objectives
             
             CurrentChapter = chapter;
             _objectives.Clear();
+            _visibleCompletedObjectives.Clear();
 
             foreach (var entry in chapter.Objectives)
             {
@@ -128,6 +150,11 @@ namespace Phone.Objectives
             if (progress.Status != requiredStatus) return false;
             
             progress.SetStatus(newStatus);
+
+            if (newStatus == ObjectiveStatus.Completed)
+            {
+                TrackCompletedObjective(progress);
+            }
             
             ObjectivesChanged?.Invoke();
             
@@ -143,6 +170,16 @@ namespace Phone.Objectives
             }
             
             return null;
+        }
+
+        private void TrackCompletedObjective(ObjectiveProgress objective)
+        {
+            _visibleCompletedObjectives.Enqueue(objective);
+
+            while (_visibleCompletedObjectives.Count > maxCompletedObjectives)
+            {
+                _visibleCompletedObjectives.Dequeue();
+            }
         }
     }
 }

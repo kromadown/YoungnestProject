@@ -41,7 +41,7 @@ namespace Phone.Objectives
 
             var visibleCount = 0;
 
-            foreach (var progress in objectiveManager.Objectives)
+            foreach (var progress in objectiveManager.VisibleObjectives)
             {
                 if (progress.Status == ObjectiveStatus.Inactive) continue;
                 

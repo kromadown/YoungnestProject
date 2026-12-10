@@ -1472,6 +1472,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.Notes.ObjectiveManager
   chapterForTesting: {fileID: 11400000, guid: 0cd83ee0e05e482d93870d638f4d9296, type: 2}
+  maxCompletedObjectives: 1
 --- !u!4 &1595425218
 Transform:
   m_ObjectHideFlags: 0
