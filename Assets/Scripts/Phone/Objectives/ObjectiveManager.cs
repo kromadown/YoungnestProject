@@ -70,14 +70,13 @@ namespace Phone.Objectives
                 ? ChapterProgress.CurrentChapter
                 : chapterForTesting;
 
-            if (chapter != null)
-            {
-                LoadChapter(chapter);
-            }
-            else
+            if (chapter == null)
             {
                 Debug.LogWarning("No chapter is assigned in the ObjectiveManager", this);
+                return;
             }
+            
+            LoadChapter(chapter);
         }
 
         public void LoadChapter(ChapterData chapter)
@@ -111,8 +110,6 @@ namespace Phone.Objectives
             }
             
             ObjectivesChanged?.Invoke();
-            
-            Debug.Log($"Started objectives chapter {chapter.name}" + $"Loaded {_objectives.Count} objectives");
         }
 
         public bool ActivateObjective(ObjectiveData objective)
@@ -164,12 +161,7 @@ namespace Phone.Objectives
 
         private ObjectiveProgress FindObjective(ObjectiveData objective)
         {
-            foreach (var progress in _objectives)
-            {
-                if (progress.Definition == objective) return progress;
-            }
-            
-            return null;
+            return _objectives.Find(p => p.Definition == objective);
         }
 
         private void TrackCompletedObjective(ObjectiveProgress objective)
