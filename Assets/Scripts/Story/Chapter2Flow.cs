@@ -255,6 +255,7 @@ namespace Story
                 ActivateObjective(photographLaptopObjective);
                 yield return new WaitUntil(() => photographed);
                 laptopPhotoTarget.Photographed -= OnPhotographed;
+                CompleteObjective(photographLaptopObjective);
                 PressPhoneHome();
             }
 
