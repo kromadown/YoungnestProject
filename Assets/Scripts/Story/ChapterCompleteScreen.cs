@@ -11,13 +11,13 @@ namespace Story
     // The screen shown when a chapter ends: the chapter name, a card per choice the player made,
     // what they learned, and buttons for the next chapter or back to level select.
     // A chapter flow calls ChapterCompleteScreen.Finish() at its end.
-    public class ChapterCompleteScreen : MonoBehaviour
+    public partial class ChapterCompleteScreen : MonoBehaviour
     {
         [Header("Text")]
         [Tooltip("{0} = the chapter's number in its level")]
-        [SerializeField] private string subtitleFormat = "Chapter {0} complete";
+        [SerializeField] private string subtitleFormat = "Chapter {0} Complete";
         [Tooltip("Used when the chapter number isn't known, e.g. when testing the scene directly.")]
-        [SerializeField] private string subtitleWithoutNumber = "Chapter complete";
+        [SerializeField] private string subtitleWithoutNumber = "Chapter Complete";
 
         [Header("References")]
         [SerializeField] private GameObject panel;
@@ -75,6 +75,9 @@ namespace Story
 
             backButton.onClick.AddListener(OnBack);
             nextButton.onClick.AddListener(OnNext);
+
+            // Portrait (phone held upright) shows this screen in two steps: ChapterCompleteScreen.Portrait.cs.
+            CaptureLandscape();
         }
 
         private void OnDestroy()
@@ -115,13 +118,16 @@ namespace Story
                 }
             }
 
-            learnedSection.SetActive(chapter != null && chapter.LearningGoals.Count > 0);
+            var hasGoals = chapter != null && chapter.LearningGoals.Count > 0;
+            learnedSection.SetActive(hasGoals);
 
             // Next chapter only when there is one with a scene to load.
             _nextChapter = ChapterProgress.FindNextChapter(chapter, levels);
-            nextButton.gameObject.SetActive(_nextChapter != null && !string.IsNullOrEmpty(_nextChapter.SceneName));
+            var hasNext = _nextChapter != null && !string.IsNullOrEmpty(_nextChapter.SceneName);
+            nextButton.gameObject.SetActive(hasNext);
 
             panel.SetActive(true);
+            ShowForOrientation(hasGoals, hasNext);
         }
 
         // The card's main line and its small "other option" line.

@@ -105,7 +105,7 @@ namespace Story.Editor
             SetAnchors(learned, new Vector2(0.62f, 0), new Vector2(1, 1), Vector2.zero, Vector2.zero);
             AddImage(learned, SidePanelColor, false);
             AddVerticalLayout(learned, 19, new RectOffset(38, 38, 30, 30));
-            CreateText(learned.transform, "LearnedHeader", "What you learned", 38, false, Grey, TextAlignmentOptions.TopLeft);
+            CreateText(learned.transform, "LearnedHeader", "What You Learned", 38, false, Grey, TextAlignmentOptions.TopLeft);
             var learnList = CreateUI("LearnList", learned.transform);
             AddVerticalLayout(learnList, 6, new RectOffset(0, 0, 0, 0));
             var learnItem = CreateText(learnList.transform, "LearnItemTemplate", "• Learning goal", 38, false, Ink, TextAlignmentOptions.TopLeft);
