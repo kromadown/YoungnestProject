@@ -10,7 +10,7 @@ namespace MainMenu
     // The level select panel: one list on the left where each level opens like a dropdown to show
     // its chapters underneath, and a preview of the selected chapter on the right.
     // It opens with the player's current level open and their next chapter already selected.
-    public class LevelSelectScreen : MonoBehaviour
+    public partial class LevelSelectScreen : MonoBehaviour
     {
         [Header("Levels")]
         [SerializeField] private List<LevelData> levels = new();
@@ -130,6 +130,9 @@ namespace MainMenu
 
             if (_selectedChapter != null) ShowPreview(_selectedChapter);
             else ShowEmptyPreview(levels.Count == 0 ? emptyLevelsMessage : emptyChaptersMessage);
+
+            // Portrait (phone held upright) swaps the list for swipe cards: LevelSelectScreen.Portrait.cs.
+            ShowForOrientation();
         }
 
         public void Hide()

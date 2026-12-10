@@ -605,6 +605,8 @@ GameObject:
   - component: {fileID: 3793112236613875878}
   - component: {fileID: 6584218704073859337}
   - component: {fileID: 3354583792135321720}
+  - component: {fileID: 1731634823}
+  - component: {fileID: 1048353793}
   m_Layer: 5
   m_Name: PauseMenu
   m_TagString: Untagged
@@ -1473,3 +1475,53 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1731634823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769749655770382237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289fdf97539b485d8814d36b7a86e61f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.UI.PortraitMenuLayout
+  portraitMode: 1
+  sizes:
+  - target: {fileID: 6530028737400284117}
+    size: {x: 920, y: 700}
+  - target: {fileID: 547303296156692396}
+    size: {x: 760, y: 110}
+  - target: {fileID: 5413985768699601389}
+    size: {x: 760, y: 130}
+  - target: {fileID: 715876571004918708}
+    size: {x: 760, y: 130}
+  - target: {fileID: 3089976351764887507}
+    size: {x: 760, y: 130}
+  fonts:
+  - target: {fileID: 8035390549861809513}
+    fontSize: 76
+  - target: {fileID: 5802917959424249330}
+    fontSize: 52
+  - target: {fileID: 6333378155925569368}
+    fontSize: 52
+  - target: {fileID: 2823790137644054248}
+    fontSize: 52
+  layoutElements: []
+  stackRows: []
+--- !u!114 &1048353793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1769749655770382237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14b2a20302ac47f4829635c6da9f8657, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.UI.OrientationCanvasScaler
+  portraitMode: 1
+  portraitMatch: 0
+  portraitReferenceResolution: {x: 1080, y: 1920}

@@ -40,11 +40,29 @@ namespace Story
 
         private void Update()
         {
+            // The portrait phone fills the screen, and the pause button would sit on its back button.
+            var hidePause = PhoneCoversScreen();
+            if (pauseButton.gameObject.activeSelf == hidePause) pauseButton.gameObject.SetActive(!hidePause);
+
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
             if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
 
             if (IsPaused) Resume();
             else Pause();
+        }
+
+        private Phone.PhoneUIController _phone;
+        private bool _phoneSearched;
+
+        private bool PhoneCoversScreen()
+        {
+            if (!_phoneSearched)
+            {
+                _phoneSearched = true;
+                _phone = FindFirstObjectByType<Phone.PhoneUIController>(FindObjectsInactive.Include);
+            }
+
+            return _phone != null && _phone.IsMobilePhoneOpen;
         }
 
         public void Pause()

@@ -2066,6 +2066,8 @@ GameObject:
   - component: {fileID: 499603223}
   - component: {fileID: 499603224}
   - component: {fileID: 1381247599}
+  - component: {fileID: 1613022610}
+  - component: {fileID: 1790433245}
   m_Layer: 5
   m_Name: MainMenuCanvas
   m_TagString: Untagged
@@ -2230,6 +2232,8 @@ MonoBehaviour:
   playButton: {fileID: 44702706}
   replayButton: {fileID: 614155951}
   unlockAllLevels: 0
+  portraitCircleSprite: {fileID: 21300000, guid: 6650c36b71974333bd15398474eed9cb, type: 3}
+  portraitLockSprite: {fileID: 21300000, guid: 5aa2ffca22754622915d017489689e56, type: 3}
 --- !u!114 &499603224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9017,3 +9021,99 @@ SceneRoots:
   - {fileID: 2125474746}
   - {fileID: 499603222}
   - {fileID: 1973285069}
+--- !u!114 &1613022610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499603217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 289fdf97539b485d8814d36b7a86e61f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.UI.PortraitMenuLayout
+  portraitMode: 1
+  sizes:
+  - target: {fileID: 2083793836}
+    size: {x: 1000, y: 560}
+  - target: {fileID: 66060193}
+    size: {x: 760, y: 140}
+  - target: {fileID: 1785534700}
+    size: {x: 760, y: 140}
+  - target: {fileID: 2139957867}
+    size: {x: 760, y: 140}
+  - target: {fileID: 697389798}
+    size: {x: 760, y: 140}
+  - target: {fileID: 1829871891}
+    size: {x: 960, y: 700}
+  - target: {fileID: 1231352206}
+    size: {x: 450, y: 620}
+  - target: {fileID: 1098186822}
+    size: {x: 450, y: 620}
+  - target: {fileID: 2005186264}
+    size: {x: 600, y: 600}
+  - target: {fileID: 2120893314}
+    size: {x: 600, y: 600}
+  - target: {fileID: 1376790042}
+    size: {x: 960, y: 140}
+  - target: {fileID: 1058596950}
+    size: {x: 450, y: 140}
+  - target: {fileID: 1745834127}
+    size: {x: 450, y: 140}
+  - target: {fileID: 872914533}
+    size: {x: 940, y: 760}
+  - target: {fileID: 952351812}
+    size: {x: 860, y: 96}
+  - target: {fileID: 367069272}
+    size: {x: 860, y: 110}
+  - target: {fileID: 1543898917}
+    size: {x: 760, y: 290}
+  - target: {fileID: 2038599156}
+    size: {x: 760, y: 130}
+  - target: {fileID: 1151040533}
+    size: {x: 760, y: 130}
+  fonts:
+  - target: {fileID: 509310509}
+    fontSize: 150
+  - target: {fileID: 1866263110}
+    fontSize: 56
+  - target: {fileID: 1229477220}
+    fontSize: 56
+  - target: {fileID: 717996334}
+    fontSize: 56
+  - target: {fileID: 143901170}
+    fontSize: 56
+  - target: {fileID: 1458127256}
+    fontSize: 56
+  - target: {fileID: 1488206779}
+    fontSize: 56
+  - target: {fileID: 1717968604}
+    fontSize: 52
+  - target: {fileID: 1425692288}
+    fontSize: 52
+  layoutElements:
+  - target: {fileID: 1648711052}
+    size: {x: 346, y: 320}
+  stackRows:
+  - row: {fileID: 2083793836}
+    controlChildSize: 1
+    spacing: 10
+  - row: {fileID: 1543898917}
+    controlChildSize: 0
+    spacing: 30
+--- !u!114 &1790433245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499603217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14b2a20302ac47f4829635c6da9f8657, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Room.UI.OrientationCanvasScaler
+  portraitMode: 1
+  portraitMatch: 0
+  portraitReferenceResolution: {x: 1080, y: 1920}
