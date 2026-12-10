@@ -48,9 +48,16 @@ namespace Phone.InsuranceApp
         private Toggle _photoRequirement;
         private Toggle _receiptRequirement;
         private Toggle _accidentRequirement;
-
-        private bool _isTheftClaim;
+        
         private bool _hasEvidence = true;
+        
+        private enum ClaimType
+        {
+            Accident, 
+            Theft
+        }
+        
+        private ClaimType _claimType;
         
         private int Compensation => _claimPayout ?? Mathf.Max(0, assessedLoss - deductible - depreciation);
         
@@ -91,7 +98,7 @@ namespace Phone.InsuranceApp
 
             private void OnDisable()
             {
-                UnSubscribeEvents();
+                UnsubscribeEvents();
             }
 
         #endregion
@@ -102,31 +109,40 @@ namespace Phone.InsuranceApp
             {
                 AssignUIElements();
                     
-                if (_insuranceScreen == null ||
-                    _insuranceBadge == null ||
-                    _uploadButton == null ||
-                    _statusLabel == null ||
-                    _photoRequirement == null ||
-                    _receiptRequirement == null ||
-                    _accidentRequirement == null ||
-                    _claimContent == null ||
-                    _summaryContent == null ||
-                    _assessedLossValue == null ||
-                    _deductibleValue == null ||
-                    _compensationValue == null ||
-                    _confirmButton == null ||
-                    _depreciationValue == null ||
-                    _assessedLossLabel == null ||
-                    _deductibleLabel == null ||
-                    _depreciationRow == null)
+                return TryValidateElements(
+                    _insuranceScreen,
+                    _insuranceBadge,
+                    _claimContent,
+                    _summaryContent,
+                    _depreciationRow,
+                    _uploadButton,
+                    _confirmButton,
+                    _statusLabel,
+                    _assessedLossLabel,
+                    _assessedLossValue,
+                    _deductibleLabel,
+                    _deductibleValue,
+                    _depreciationValue,
+                    _compensationValue,
+                    _photoRequirement,
+                    _receiptRequirement,
+                    _accidentRequirement
+                );
+            }
+
+            private bool TryValidateElements(params VisualElement[] elements)
+            {
+                foreach (var element in elements)
                 {
+                    if (element != null) continue;
+                    
                     Debug.LogError("Insurance UI elements are missing.", this);
                     return false;
                 }
-                    
+
                 return true;
             }
-                
+            
             private void AssignUIElements()
             {
                 var root = GetComponent<UIDocument>().rootVisualElement;
@@ -155,22 +171,15 @@ namespace Phone.InsuranceApp
 
             private void SubscribeEvents()
             {
-                if (_uploadButton != null)
-                {
-                    _uploadButton.clicked += UploadDetails;
-                }
-                
-                if (_confirmButton != null)
-                {
-                    _confirmButton.clicked += ConfirmSummary;
-                }
+                _uploadButton.clicked += UploadDetails;
+                _confirmButton.clicked += ConfirmSummary;
 
-                _photoRequirement?.RegisterValueChangedCallback(OnRequirementChanged);
-                _receiptRequirement?.RegisterValueChangedCallback(OnRequirementChanged);
-                _accidentRequirement?.RegisterValueChangedCallback(OnRequirementChanged);
+                _photoRequirement.RegisterValueChangedCallback(OnRequirementChanged);
+                _receiptRequirement.RegisterValueChangedCallback(OnRequirementChanged);
+                _accidentRequirement.RegisterValueChangedCallback(OnRequirementChanged);
             }
 
-            private void UnSubscribeEvents()
+            private void UnsubscribeEvents()
             {
                 if (_uploadButton != null)
                 {
@@ -206,35 +215,29 @@ namespace Phone.InsuranceApp
         
         public void RequestUpload()
         {
-            BeginUpload(false, true, null);
+            BeginUpload(ClaimType.Accident, true);
         }
 
         public void RequestTheftClaim(bool hasEvidence, int payout, int fullPayout)
         {
-            _fullClaimPayout = fullPayout;
-            BeginUpload(true, hasEvidence, payout);
+            BeginUpload(ClaimType.Theft, hasEvidence, payout, fullPayout);
         }
 
-        private void BeginUpload(bool isTheftClaim, bool hasEvidence, int? payout)
+        private void BeginUpload(
+            ClaimType claimType, 
+            bool hasEvidence, 
+            int? payout = null, 
+            int fullPayout = 0)
         {
             if (_currentState is InsuranceState.PendingUpload or InsuranceState.Summary) return;
 
-            _isTheftClaim = isTheftClaim;
+            _claimType = claimType;
             _hasEvidence = hasEvidence;
             _claimPayout = payout;
+            _fullClaimPayout = fullPayout;
             
-            _photoRequirement.SetValueWithoutNotify(false);
-            _receiptRequirement.SetValueWithoutNotify(false);
-            _accidentRequirement.SetValueWithoutNotify(false);
-            
-            _photoRequirement.label = hasEvidence ? "Photo of the item" : "Photo of item unavailable";
-            _receiptRequirement.label = hasEvidence ? "Receipt information" : "Receipt unavailable";
-            
-            _accidentRequirement.label = isTheftClaim ? "Details of the theft" : "Details of the accident";
-
-            _currentState = InsuranceState.PendingUpload;
-            
-            RefreshUI();
+            ResetChecklist();
+            SetState(InsuranceState.PendingUpload);
         }
 
         private void UploadDetails()
@@ -242,17 +245,19 @@ namespace Phone.InsuranceApp
             if (!CanUpload) return;
             if (DialogueManager.Instance != null && DialogueManager.Instance.IsPlaying) return;
             
-            _currentState =  InsuranceState.Summary;
-            
-            RefreshUI();
+            SetState(InsuranceState.Summary);
         }
 
         private void ConfirmSummary()
         {
             if (_currentState != InsuranceState.Summary) return;
-
-            _currentState = InsuranceState.Submitted;
             
+            SetState(InsuranceState.Submitted);
+        }
+        
+        private void SetState(InsuranceState state)
+        {
+            _currentState = state;
             RefreshUI();
         }
 
@@ -260,9 +265,7 @@ namespace Phone.InsuranceApp
 
             private void RefreshUI()
             {
-                var pending = 
-                    _currentState == InsuranceState.PendingUpload || 
-                    _currentState == InsuranceState.Summary;
+                var pending = _currentState is InsuranceState.PendingUpload or InsuranceState.Summary;
                 
                 _insuranceBadge.style.display = pending ? DisplayStyle.Flex : DisplayStyle.None;
                 
@@ -305,11 +308,14 @@ namespace Phone.InsuranceApp
             
             private void RefreshSummary()
             {
-                _depreciationRow.style.display = _isTheftClaim 
+                
+                var isTheftClaim = _claimType == ClaimType.Theft;
+                
+                _depreciationRow.style.display = isTheftClaim 
                     ? DisplayStyle.None 
                     : DisplayStyle.Flex;
 
-                if (_isTheftClaim)
+                if (isTheftClaim)
                 {
                     var evidenceReduction = Mathf.Max(0, _fullClaimPayout - Compensation);
                     
@@ -330,12 +336,25 @@ namespace Phone.InsuranceApp
                 }
                 
                 _compensationValue.text = $"{Compensation:N0} kr";
-                _confirmButton.text = _isTheftClaim && !_hasEvidence 
+                _confirmButton.text = isTheftClaim && !_hasEvidence 
                     ? incompleteEvidenceButtonText 
                     : confirmButtonText;
             }
+            
+            private void ResetChecklist()
+            {
+                _photoRequirement.SetValueWithoutNotify(false);
+                _receiptRequirement.SetValueWithoutNotify(false);
+                _accidentRequirement.SetValueWithoutNotify(false);
+            
+                _photoRequirement.label = _hasEvidence ? "Photo of the item" : "Photo of item unavailable";
+                _receiptRequirement.label = _hasEvidence ? "Receipt information" : "Receipt unavailable";
+            
+                _accidentRequirement.label = _claimType == ClaimType.Theft 
+                    ? "Details of the theft" 
+                    : "Details of the accident";
+            }
 
         #endregion
-        
     }
 }
