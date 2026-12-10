@@ -59,7 +59,9 @@ namespace Phone
                 _homeButton == null ||
                 _backButton == null ||
                 _insuranceButton == null ||
-                _insuranceUI == null)
+                _insuranceUI == null ||
+                _messagesUI == null ||
+                _cameraUI == null)
             {
                 Debug.LogError("Phone UI elements are missing.", this);
                 enabled = false;
@@ -107,37 +109,21 @@ namespace Phone
 
         private void UnsubscribeFromButtonEvents()
         {
-            if (_phoneToggleButton != null)
-            {
-                _phoneToggleButton.clicked -= TogglePhone;
-            }
-
-            if (_messagesButton != null)
-            {
-                _messagesButton.clicked -= OpenMessages;
-            }
-
-            if (_cameraButton != null)
-            {
-                _cameraButton.clicked -= OpenCamera;
-            }
-
-            if (_homeButton != null)
-            {
-                _homeButton.clicked -= GoHome;
-            }
-
-            if (_backButton != null)
-            {
-                _backButton.clicked -= GoBack;
-            }
-
-            if (_insuranceButton != null)
-            {
-                _insuranceButton.clicked -= OpenInsurance;
-            }
+            UnsubscribeButton(_phoneToggleButton, TogglePhone);
+            UnsubscribeButton(_messagesButton, OpenMessages);
+            UnsubscribeButton(_cameraButton, OpenCamera);
+            UnsubscribeButton(_insuranceButton, OpenInsurance);
+            UnsubscribeButton(_homeButton, GoHome);
+            UnsubscribeButton(_backButton, GoBack);
         }
 
+        private static void UnsubscribeButton(Button button, System.Action callback)
+        {
+            if (button == null) return;
+            
+            button.clicked -= callback;
+        }
+        
         private void TogglePhone()
         {
             if (_currentMobileMode != true) return;
@@ -198,8 +184,7 @@ namespace Phone
 
         private void OpenMessages()
         {
-            if (_currentApp != PhoneApp.Home) return;
-            if (!_messagesUI.isActiveAndEnabled) return;
+            if (!CanOpenApp(_messagesUI)) return;
 
             _messagesUI.OpenMessages();
             SetCurrentApp(PhoneApp.Messages);
@@ -207,8 +192,7 @@ namespace Phone
         
         private void OpenCamera()
         {
-            if (_currentApp != PhoneApp.Home) return;
-            if (!_cameraUI.isActiveAndEnabled) return;
+            if (!CanOpenApp(_cameraUI)) return;
 
             _cameraUI.OpenCamera();
             SetCurrentApp(PhoneApp.Camera);
@@ -216,8 +200,7 @@ namespace Phone
 
         private void OpenInsurance()
         {
-            if (_currentApp != PhoneApp.Home) return;
-            if (!_insuranceUI.isActiveAndEnabled) return;
+            if (!CanOpenApp(_insuranceUI)) return;
             
             _insuranceUI.OpenInsurance();
             SetCurrentApp(PhoneApp.Insurance);
@@ -263,6 +246,11 @@ namespace Phone
             _homeScreen.style.display = isHome ? DisplayStyle.Flex : DisplayStyle.None;
             
             _backButton.SetEnabled(!isHome);
+        }
+
+        private bool CanOpenApp(MonoBehaviour app)
+        {
+            return _currentApp == PhoneApp.Home && app != null && app.isActiveAndEnabled;
         }
     }
 }
