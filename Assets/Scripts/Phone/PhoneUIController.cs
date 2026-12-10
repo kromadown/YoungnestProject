@@ -235,7 +235,7 @@ namespace Phone
             GoHome();
         }
 
-        private void GoHome()
+        public void GoHome()
         {
             switch (_currentApp)
             {

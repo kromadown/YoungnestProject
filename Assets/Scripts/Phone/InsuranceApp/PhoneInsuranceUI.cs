@@ -10,6 +10,10 @@ namespace Phone.InsuranceApp
         [Header("Button text")] 
         [SerializeField] private string idleButtonText = "Upload details";
         [SerializeField] private string submittedButtonText = "Submitted";
+        [SerializeField] private string confirmButtonText = "Nailed it";
+        [SerializeField] private string incompleteEvidenceButtonText = "You will need to wait and " + 
+                                                                       "you will not receive full "+ 
+                                                                       "compensation.";
         
         [Header("Status text")]
         [SerializeField] private string idleStatusText = "No details requested";
@@ -21,16 +25,22 @@ namespace Phone.InsuranceApp
         [SerializeField, Min(0)] private int deductible = 1500;
         [SerializeField, Min(0)] private int depreciation;
         
+        private int? _claimPayout;
+        private int _fullClaimPayout;
+        
         private VisualElement _insuranceScreen;
         private VisualElement _insuranceBadge;
         private VisualElement _claimContent;
         private VisualElement _summaryContent;
+        private VisualElement _depreciationRow;
 
         private Button _uploadButton;
         private Button _confirmButton;
         
         private Label _statusLabel;
+        private Label _assessedLossLabel;
         private Label _assessedLossValue;
+        private Label _deductibleLabel;
         private Label _deductibleValue;
         private Label _depreciationValue;
         private Label _compensationValue;
@@ -38,8 +48,11 @@ namespace Phone.InsuranceApp
         private Toggle _photoRequirement;
         private Toggle _receiptRequirement;
         private Toggle _accidentRequirement;
+
+        private bool _isTheftClaim;
+        private bool _hasEvidence = true;
         
-        private int Compensation => Mathf.Max(0, assessedLoss - deductible - depreciation);
+        private int Compensation => _claimPayout ?? Mathf.Max(0, assessedLoss - deductible - depreciation);
         
         private enum InsuranceState
         {
@@ -51,11 +64,13 @@ namespace Phone.InsuranceApp
         
         private InsuranceState _currentState = InsuranceState.Idle;
         public bool IsSubmitted => _currentState == InsuranceState.Submitted;
+        public bool IsUploaded => _currentState is InsuranceState.Summary or InsuranceState.Submitted;
 
-        private bool AllRequirementsMet => 
-            _photoRequirement.value &&
-            _receiptRequirement.value &&
-            _accidentRequirement.value;
+        private bool AllRequirementsMet =>
+            _accidentRequirement.value &&
+            (!_hasEvidence || 
+             (_photoRequirement.value && 
+              _receiptRequirement.value));
 
         private bool CanUpload => _currentState == InsuranceState.PendingUpload && AllRequirementsMet;
 
@@ -99,7 +114,11 @@ namespace Phone.InsuranceApp
                     _assessedLossValue == null ||
                     _deductibleValue == null ||
                     _compensationValue == null ||
-                    _confirmButton == null)
+                    _confirmButton == null ||
+                    _depreciationValue == null ||
+                    _assessedLossLabel == null ||
+                    _deductibleLabel == null ||
+                    _depreciationRow == null)
                 {
                     Debug.LogError("Insurance UI elements are missing.", this);
                     return false;
@@ -116,12 +135,15 @@ namespace Phone.InsuranceApp
                 _insuranceBadge = root.Q<VisualElement>("InsuranceBadge");
                 _claimContent = root.Q<VisualElement>("InsuranceClaimContent");
                 _summaryContent = root.Q<VisualElement>("InsuranceSummaryContent");
+                _depreciationRow = root.Q<VisualElement>("DepreciationRow");
                 
                 _uploadButton = root.Q<Button>("InsuranceUploadButton");
                 _confirmButton = root.Q<Button>("InsuranceConfirmButton");
                 
                 _statusLabel = root.Q<Label>("InsuranceStatus");
+                _assessedLossLabel = root.Q<Label>("AssessedLossLabel");
                 _assessedLossValue = root.Q<Label>("AssessedLossValue");
+                _deductibleLabel = root.Q<Label>("DeductibleLabel");
                 _deductibleValue = root.Q<Label>("DeductibleValue");
                 _depreciationValue = root.Q<Label>("DepreciationValue");
                 _compensationValue = root.Q<Label>("CompensationValue");
@@ -184,12 +206,32 @@ namespace Phone.InsuranceApp
         
         public void RequestUpload()
         {
-            if (_currentState != InsuranceState.Idle) return;
+            BeginUpload(false, true, null);
+        }
+
+        public void RequestTheftClaim(bool hasEvidence, int payout, int fullPayout)
+        {
+            _fullClaimPayout = fullPayout;
+            BeginUpload(true, hasEvidence, payout);
+        }
+
+        private void BeginUpload(bool isTheftClaim, bool hasEvidence, int? payout)
+        {
+            if (_currentState is InsuranceState.PendingUpload or InsuranceState.Summary) return;
+
+            _isTheftClaim = isTheftClaim;
+            _hasEvidence = hasEvidence;
+            _claimPayout = payout;
             
             _photoRequirement.SetValueWithoutNotify(false);
             _receiptRequirement.SetValueWithoutNotify(false);
             _accidentRequirement.SetValueWithoutNotify(false);
             
+            _photoRequirement.label = hasEvidence ? "Photo of the item" : "Photo of item unavailable";
+            _receiptRequirement.label = hasEvidence ? "Receipt information" : "Receipt unavailable";
+            
+            _accidentRequirement.label = isTheftClaim ? "Details of the theft" : "Details of the accident";
+
             _currentState = InsuranceState.PendingUpload;
             
             RefreshUI();
@@ -242,10 +284,10 @@ namespace Phone.InsuranceApp
             
             private void RefreshRequirementInteractivity()
             {
-                var interactable = _currentState == InsuranceState.PendingUpload;
-                _photoRequirement.SetEnabled(interactable);
-                _receiptRequirement.SetEnabled(interactable);
-                _accidentRequirement.SetEnabled(interactable);
+                var pending = _currentState == InsuranceState.PendingUpload;
+                _photoRequirement.SetEnabled(pending && _hasEvidence);
+                _receiptRequirement.SetEnabled(pending && _hasEvidence);
+                _accidentRequirement.SetEnabled(pending);
             }
             
             private void RefreshScreen()
@@ -263,10 +305,34 @@ namespace Phone.InsuranceApp
             
             private void RefreshSummary()
             {
-                _assessedLossValue.text = $"{assessedLoss:N0} kr";
-                _deductibleValue.text = $"{deductible:N0} kr";
-                _depreciationValue.text = $"{depreciation:N0} kr";
+                _depreciationRow.style.display = _isTheftClaim 
+                    ? DisplayStyle.None 
+                    : DisplayStyle.Flex;
+
+                if (_isTheftClaim)
+                {
+                    var evidenceReduction = Mathf.Max(0, _fullClaimPayout - Compensation);
+                    
+                    _assessedLossLabel.text = "Possible compensation";
+                    _deductibleLabel.text = "Missing evidence reduction";
+
+                    _assessedLossValue.text = $"{_fullClaimPayout:N0} kr";
+                    _deductibleValue.text = $"{evidenceReduction:N0} kr";
+                }
+                else
+                {
+                    _assessedLossLabel.text = "Assessed loss";
+                    _deductibleLabel.text = "Deductible";
+                    
+                    _assessedLossValue.text = $"{assessedLoss:N0} kr";
+                    _deductibleValue.text = $"{deductible:N0} kr";
+                    _depreciationValue.text = $"{depreciation:N0} kr";
+                }
+                
                 _compensationValue.text = $"{Compensation:N0} kr";
+                _confirmButton.text = _isTheftClaim && !_hasEvidence 
+                    ? incompleteEvidenceButtonText 
+                    : confirmButtonText;
             }
 
         #endregion

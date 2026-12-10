@@ -1409,6 +1409,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc46c9348ba8f6c44acc3ad74bdc60cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.Messages.PhoneDialogueController
+--- !u!114 &1551853167 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3355737169283324960, guid: f927002f492b8f94ab2daef198f27e58, type: 3}
+  m_PrefabInstance: {fileID: 358873513}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f47cc918d681d848af5d5d5d3a20731, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Phone.InsuranceApp.PhoneInsuranceUI
 --- !u!114 &1591322234 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2821836483937604781, guid: 5851acc2cb5cb3a4e8fbc1545b2cf1b5, type: 3}
@@ -1952,7 +1963,7 @@ MonoBehaviour:
   messageManager: {fileID: 1591322234}
   dadMessageUninsured: {fileID: 11400000, guid: 54bf27e6757b40a7904a5e9be1d39e7d, type: 2}
   dadMessageInsured: {fileID: 11400000, guid: f2320018107b41ef80284c7ba49e49ad, type: 2}
-  dadReplyDelay: 4
+  dadReplyDelay: 0.5
   dadReply: {fileID: 11400000, guid: 65d94030c0df84f4ba6d8dd605109a9a, type: 2}
   dadAllowance: 15000
   insuranceChoice: {fileID: 11400000, guid: a1718553a9d02574f893d610c189887d, type: 2}
@@ -1982,7 +1993,7 @@ MonoBehaviour:
   - {fileID: 766166169}
   morning: {fileID: 11400000, guid: ef157fc151fe0cd408d450cb5dba6138, type: 2}
   waitForPoliceReport: 0
-  waitForInsuranceClaim: 0
+  waitForInsuranceClaim: 1
   completeBeforePolice:
   - {fileID: 11400000, guid: 793910af5f524214db6bfbb02f2bf6c5, type: 2}
   completeBeforeClaim:
@@ -1999,6 +2010,8 @@ MonoBehaviour:
   incompleteAfterClaim: []
   incompletePayout: 7500
   uninsuredEnding: {fileID: 11400000, guid: 0b3033e05a425614d913991e1a100eb1, type: 2}
+  insuranceUI: {fileID: 1551853167}
+  phoneUIController: {fileID: 1551853159}
   objectiveManager: {fileID: 1595425217}
   readDadObjective: {fileID: 11400000, guid: 30dfe603a2954cebbba025edf3348506, type: 2}
   sleepObjective: {fileID: 11400000, guid: 765ba22c8a9c4558ad587f9883316785, type: 2}
@@ -2150,7 +2163,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 0cd83ee0e05e482d93870d638f4d9296, type: 2}
     - target: {fileID: 3609713869524622157, guid: aae763e84b7f3264e91258bce4b974cd, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -3.9996948
+      value: -3.9997559
       objectReference: {fileID: 0}
     - target: {fileID: 5149217628569074364, guid: aae763e84b7f3264e91258bce4b974cd, type: 3}
       propertyPath: m_Pivot.x
@@ -2412,7 +2425,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5038761892204254635, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -51.99994
+      value: -52
       objectReference: {fileID: 0}
     - target: {fileID: 8774703305038065310, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_Name

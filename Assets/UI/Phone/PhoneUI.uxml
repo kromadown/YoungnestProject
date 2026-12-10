@@ -80,35 +80,35 @@
                             </ui:VisualElement>
                             <ui:Button text="Upload Details" name="InsuranceUploadButton" class="insurance-button"/>
                         </ui:VisualElement>
-                        <ui:VisualElement name="InsuranceSummaryContent" style="flex-grow: 1; display: none; justify-content: space-between;">
+                        <ui:VisualElement name="InsuranceSummaryContent" style="flex-grow: 1; display: none; justify-content: space-between; min-height: 0;">
                             <ui:Label text="Summary of Income &amp; Expenses" name="SummaryTitle" style="margin-bottom: 20px; font-size: 25px;"/>
-                            <ui:VisualElement name="FinancialBreakdown" style="flex-grow: 1; justify-content: center; width: 100%;">
+                            <ui:VisualElement name="FinancialBreakdown" style="flex-grow: 1; justify-content: center; width: 100%; min-height: 0;">
                                 <ui:VisualElement name="AssessedLossRow" class="financial-row">
                                     <ui:Label text="+" name="PlusSymbol" class="financial-symbol"/>
                                     <ui:VisualElement name="AssessedLossContainer" class="value-container" style="flex-grow: 1;">
                                         <ui:Label text="[Value]" name="AssessedLossValue" class="financial-value"/>
-                                        <ui:Label text="Assessed Loss" name="AssessedLossDescription" class="financial-description"/>
+                                        <ui:Label text="Assessed Loss" name="AssessedLossLabel" class="financial-description"/>
                                     </ui:VisualElement>
                                 </ui:VisualElement>
                                 <ui:VisualElement name="DeductibleRow" class="financial-row">
                                     <ui:Label text="-" name="MinusSymbol" class="financial-symbol"/>
                                     <ui:VisualElement name="DeductibleContainer" class="value-container" style="flex-grow: 1;">
                                         <ui:Label text="[Value]" name="DeductibleValue" class="financial-value"/>
-                                        <ui:Label text="Deductible" name="DeductibleDescription" class="financial-description"/>
+                                        <ui:Label text="Deductible" name="DeductibleLabel" class="financial-description"/>
                                     </ui:VisualElement>
                                 </ui:VisualElement>
                                 <ui:VisualElement name="DepreciationRow" class="financial-row">
                                     <ui:Label text="-" name="MinusSymbol" class="financial-symbol"/>
                                     <ui:VisualElement name="DepreciationContainer" class="value-container" style="flex-grow: 1;">
                                         <ui:Label text="[Value]" name="DepreciationValue" class="financial-value"/>
-                                        <ui:Label text="Depreciation" name="DepreciationDescription" class="financial-description"/>
+                                        <ui:Label text="Depreciation" name="DepreciationLabel" class="financial-description"/>
                                     </ui:VisualElement>
                                 </ui:VisualElement>
                                 <ui:VisualElement name="SummaryDivider" style="flex-grow: 0; height: 5px; width: 100%; flex-shrink: 0; background-color: rgb(47, 72, 88); margin-top: 15px; margin-bottom: 15px;"/>
                                 <ui:Label text="[Value]" name="CompensationValue" style="font-size: 40px; -unity-font-style: bold; -unity-text-align: upper-right;"/>
                                 <ui:Label text="Total" name="CompensationDescription" class="financial-description"/>
                             </ui:VisualElement>
-                            <ui:Button text="Nailed It" name="InsuranceConfirmButton" class="insurance-button"/>
+                            <ui:Button text="Nailed It" name="InsuranceConfirmButton" class="insurance-button" style="white-space: normal;"/>
                         </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>

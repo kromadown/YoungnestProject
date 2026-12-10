@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using Dialogue;
 using LearnMore;
 using MiniGames;
+using Phone;
 using Phone.CameraApp;
+using Phone.InsuranceApp;
 using Phone.Messages;
 using Phone.Objectives;
 using Player;
@@ -98,6 +100,8 @@ namespace Story
         [SerializeField] private DialogueData[] incompleteAfterClaim;
         [SerializeField, Min(0)] private int incompletePayout = 7500;
         [SerializeField] private DialogueData uninsuredEnding;
+        [SerializeField] private PhoneInsuranceUI insuranceUI;
+        [SerializeField] private PhoneUIController phoneUIController;
 
         [Header("Notes App Objectives")]
         [SerializeField] private ObjectiveManager objectiveManager;
@@ -154,7 +158,7 @@ namespace Story
             DialogueManager.CueFired -= OnCue;
 
             yield return DadMessageAndReply();
-
+            
             if (_wasInsured)
             {
                 yield return ReadLearnMoreFirst(dadReminderInsured);
@@ -202,10 +206,18 @@ namespace Story
             ActivateObjective(learnMoreObjective);
             yield return WaitForLearnMoreRead();
             CompleteObjective(learnMoreObjective);
-            ActivateObjective(policeReportObjective);
-            ActivateObjective(stolenListObjective);
-            ActivateObjective(receiptsObjective);
-            ActivateObjective(proofOfValueObjective);
+
+            if (_insured)
+            {
+                ActivateObjective(policeReportObjective);
+                ActivateObjective(stolenListObjective);
+
+                if (_evidence)
+                {
+                    ActivateObjective(receiptsObjective);
+                    ActivateObjective(proofOfValueObjective);
+                }
+            }
 
             yield return Ending();
 
@@ -268,23 +280,32 @@ namespace Story
                 yield return Play(uninsuredEnding);
                 yield break;
             }
+            
+            var payout = _evidence ? completePayout : incompletePayout;
 
             yield return PlayAll(_evidence ? completeBeforePolice : incompleteBeforePolice);
             if (waitForPoliceReport) yield return new WaitUntil(() => _policeDone);
             CompleteObjective(policeReportObjective);
+            
             yield return PlayAll(_evidence ? completeBeforeClaim : incompleteBeforeClaim);
-            if (waitForInsuranceClaim) yield return new WaitUntil(() => _claimDone);
+            if (waitForInsuranceClaim)
+            {
+                yield return WaitForInsuranceUpload(payout);
+            }
+            else
+            {
+                GiveCompensation(payout);
+            }
+            
             CompleteObjective(stolenListObjective);
+
             if (_evidence)
             {
                 CompleteObjective(receiptsObjective);
                 CompleteObjective(proofOfValueObjective);
             }
+            
             yield return PlayAll(_evidence ? completeAfterClaim : incompleteAfterClaim);
-
-            int payout = _evidence ? completePayout : incompletePayout;
-            PlayerProfile.AddMoney(payout);
-            StoryChoices.Set("ch2_payout", payout.ToString("N0", System.Globalization.CultureInfo.InvariantCulture));
         }
 
         private IEnumerator Ask(DialogueData dialogue, string key, Action<string> onPicked, bool learnMoreFirst = false)
@@ -578,6 +599,31 @@ namespace Story
             if (objectiveManager == null || objective == null) return;
 
             objectiveManager.CompleteObjective(objective);
+        }
+
+        private IEnumerator WaitForInsuranceUpload(int payout)
+        {
+            insuranceUI.RequestTheftClaim(_evidence, payout, completePayout);
+
+            yield return new WaitUntil(() => insuranceUI.IsUploaded);
+            
+            GiveCompensation(payout);
+            
+            yield return new WaitUntil(() => insuranceUI.IsSubmitted);
+            
+            phoneUIController.GoHome();
+            phoneUIController.CloseForRoomDialogue();
+        }
+
+        private void GiveCompensation(int payout)
+        {
+            PlayerProfile.AddMoney(payout);
+            
+            StoryChoices.Set(
+                "ch2_payout", 
+                payout.ToString("N0", 
+                    System.Globalization.CultureInfo.InvariantCulture)
+                );
         }
     }
 }
