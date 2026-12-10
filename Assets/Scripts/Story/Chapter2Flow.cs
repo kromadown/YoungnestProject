@@ -106,6 +106,7 @@ namespace Story
         [Header("Notes App Objectives")]
         [SerializeField] private ObjectiveManager objectiveManager;
         [SerializeField] private ObjectiveData readDadObjective;
+        [SerializeField] private ObjectiveData photographLaptopObjective;
         [SerializeField] private ObjectiveData sleepObjective;
         [SerializeField] private ObjectiveData learnMoreObjective;
         [SerializeField] private ObjectiveData policeReportObjective;
@@ -251,6 +252,7 @@ namespace Story
                 bool photographed = false;
                 void OnPhotographed() => photographed = true;
                 laptopPhotoTarget.Photographed += OnPhotographed;
+                ActivateObjective(photographLaptopObjective);
                 yield return new WaitUntil(() => photographed);
                 laptopPhotoTarget.Photographed -= OnPhotographed;
                 PressPhoneHome();

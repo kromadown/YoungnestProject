@@ -2015,6 +2015,7 @@ MonoBehaviour:
   phoneUIController: {fileID: 1551853159}
   objectiveManager: {fileID: 1595425217}
   readDadObjective: {fileID: 11400000, guid: 30dfe603a2954cebbba025edf3348506, type: 2}
+  photographLaptopObjective: {fileID: 11400000, guid: 438325d43ec873442b447cc94f4cc435, type: 2}
   sleepObjective: {fileID: 11400000, guid: 765ba22c8a9c4558ad587f9883316785, type: 2}
   learnMoreObjective: {fileID: 11400000, guid: 5621599705cf4ffea148d6ada6ad5b3e, type: 2}
   policeReportObjective: {fileID: 11400000, guid: 6677562c85da4f38965a8a90ab57f149, type: 2}

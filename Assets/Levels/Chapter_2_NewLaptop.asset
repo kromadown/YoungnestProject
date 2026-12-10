@@ -16,7 +16,8 @@ MonoBehaviour:
   displayName: The New Laptop
   sceneName: Chapter 2
   screenshot: {fileID: 0}
-  description: "Your friend is still sorry about the coffee, and Dad sends a message. You have a new laptop now. Will it be protected when something goes wrong?"
+  description: Your friend is still sorry about the coffee, and Dad sends a message.
+    You have a new laptop now. Will it be protected when something goes wrong?
   learningGoals:
   - Keeping photos and receipts as evidence
   - What to do after a theft
@@ -36,15 +37,20 @@ MonoBehaviour:
   - choiceKey: evidence
     sentences:
     - value: taken
-      sentence: You <b>kept photos and the invoice</b>, so you got {ch2_payout}kr back.
+      sentence: You <b>kept photos and the invoice</b>, so you got {ch2_payout}kr
+        back.
       otherOption: Without evidence, you would have waited longer and got less.
     - value: none
-      sentence: You <b>didn't keep any evidence</b>, so you only got {ch2_payout}kr back.
-      otherOption: With photos and the invoice, you would have got the full amount quickly.
+      sentence: You <b>didn't keep any evidence</b>, so you only got {ch2_payout}kr
+        back.
+      otherOption: With photos and the invoice, you would have got the full amount
+        quickly.
     sentenceIfNotChosen: 
     otherOptionIfNotChosen: 
   objectives:
   - objective: {fileID: 11400000, guid: 30dfe603a2954cebbba025edf3348506, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 438325d43ec873442b447cc94f4cc435, type: 2}
     activeAtStart: 0
   - objective: {fileID: 11400000, guid: 765ba22c8a9c4558ad587f9883316785, type: 2}
     activeAtStart: 0
