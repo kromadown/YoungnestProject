@@ -347,10 +347,10 @@ namespace Phone.InsuranceApp
                 _receiptRequirement.SetValueWithoutNotify(false);
                 _accidentRequirement.SetValueWithoutNotify(false);
             
-                _photoRequirement.label = _hasEvidence ? "Photo of the item" : "Photo of item unavailable";
-                _receiptRequirement.label = _hasEvidence ? "Receipt information" : "Receipt unavailable";
+                _photoRequirement.text = _hasEvidence ? "Photo of the item" : "Photo of item unavailable";
+                _receiptRequirement.text = _hasEvidence ? "Receipt information" : "Receipt unavailable";
             
-                _accidentRequirement.label = _claimType == ClaimType.Theft 
+                _accidentRequirement.text = _claimType == ClaimType.Theft 
                     ? "Details of the theft" 
                     : "Details of the accident";
             }
