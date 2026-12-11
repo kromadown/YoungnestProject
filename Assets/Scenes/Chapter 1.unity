@@ -988,6 +988,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone.Notes.ObjectiveManager
   chapterForTesting: {fileID: 11400000, guid: fb2735e7b6874154876c652b1e2d54e5, type: 2}
+  maxCompletedObjectives: 2
 --- !u!4 &1595425218
 Transform:
   m_ObjectHideFlags: 0
@@ -1156,6 +1157,7 @@ MonoBehaviour:
   objectiveManager: {fileID: 1595425217}
   readTextObjective: {fileID: 11400000, guid: 5fa4a263bc61cc24f9fe9b98f7594141, type: 2}
   insuranceObjective: {fileID: 11400000, guid: a86895f980834f444b7356fcd8dff661, type: 2}
+  photographLaptopObjective: {fileID: 11400000, guid: 438325d43ec873442b447cc94f4cc435, type: 2}
   doorObjective: {fileID: 11400000, guid: ccbaf0dcacbcf3145968075761321b9b, type: 2}
   insuranceUploadObjective: {fileID: 11400000, guid: b768f4755e0dce840b45a9604836249e, type: 2}
   cameraObjective: {fileID: 0}
@@ -1432,7 +1434,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5038761892204254635, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -51.99994
+      value: -52
       objectReference: {fileID: 0}
     - target: {fileID: 8774703305038065310, guid: add404e2eecfe48cda13c69460afe849, type: 3}
       propertyPath: m_Name

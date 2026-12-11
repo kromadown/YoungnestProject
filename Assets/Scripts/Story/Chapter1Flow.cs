@@ -98,6 +98,7 @@ namespace Story
         [SerializeField] private ObjectiveManager objectiveManager;
         [SerializeField] private ObjectiveData readTextObjective;
         [SerializeField] private ObjectiveData insuranceObjective;
+        [SerializeField] private ObjectiveData photographLaptopObjective;
         [SerializeField] private ObjectiveData doorObjective;
         [SerializeField] private ObjectiveData insuranceUploadObjective;
         [SerializeField] private ObjectiveData cameraObjective;
@@ -322,11 +323,15 @@ namespace Story
         {
             if (laptopPhotoTarget == null) yield break;
 
+            ActivateObjective(photographLaptopObjective);
+            
             bool photographed = false;
             void OnPhotographed() => photographed = true;
             laptopPhotoTarget.Photographed += OnPhotographed;
             yield return new WaitUntil(() => photographed);
             laptopPhotoTarget.Photographed -= OnPhotographed;
+            
+            CompleteObjective(photographLaptopObjective);
             PressPhoneHome();
         }
 

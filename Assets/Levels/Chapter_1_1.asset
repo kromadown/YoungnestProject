@@ -42,13 +42,16 @@ MonoBehaviour:
       otherOption: Without it, you'd have paid 10,500kr yourself.
     - value: none
       sentence: You <b>paid {laptop_cost}kr for the broken laptop yourself</b>.
-      otherOption: Your friend chipped in 1,500kr. With insurance, the repair would have been covered.
+      otherOption: Your friend chipped in 1,500kr. With insurance, the repair would
+        have been covered.
     sentenceIfNotChosen: 
     otherOptionIfNotChosen: 
   objectives:
   - objective: {fileID: 11400000, guid: 5fa4a263bc61cc24f9fe9b98f7594141, type: 2}
     activeAtStart: 0
   - objective: {fileID: 11400000, guid: a86895f980834f444b7356fcd8dff661, type: 2}
+    activeAtStart: 0
+  - objective: {fileID: 11400000, guid: 438325d43ec873442b447cc94f4cc435, type: 2}
     activeAtStart: 0
   - objective: {fileID: 11400000, guid: ccbaf0dcacbcf3145968075761321b9b, type: 2}
     activeAtStart: 0
