@@ -2233,7 +2233,7 @@ MonoBehaviour:
   replayButton: {fileID: 614155951}
   unlockAllLevels: 0
   portraitCircleSprite: {fileID: 21300000, guid: 6650c36b71974333bd15398474eed9cb, type: 3}
-  portraitLockSprite: {fileID: 21300000, guid: 5aa2ffca22754622915d017489689e56, type: 3}
+  portraitLockSprite: {fileID: 21300000, guid: 2d79296d7bd23944d8fa977a30dc4e05, type: 3}
 --- !u!114 &499603224
 MonoBehaviour:
   m_ObjectHideFlags: 0
