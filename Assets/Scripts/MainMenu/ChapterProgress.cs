@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Player;
 using UnityEngine;
 
 namespace MainMenu
@@ -11,6 +12,9 @@ namespace MainMenu
         private const string CompletedListKey = "chapter_completed_ids";
         private const string StartedKey = "chapter_progress_started";
         private const string StartedListKey = "chapter_started_ids";
+        // The wallet when a chapter was finished. The next chapter always starts with this amount,
+        // so leaving a chapter halfway and playing it again can't count money twice.
+        private const string EndMoneyKeyPrefix = "chapter_end_money_";
 
         // Set by the level select before the chapter's scene loads.
         public static ChapterData CurrentChapter { get; private set; }
@@ -27,6 +31,11 @@ namespace MainMenu
             CurrentChapter = chapter;
             if (levels != null) CurrentLevels = levels;
             PlayerPrefs.SetInt(StartedKey, 1);
+
+            // Start with the money the player had when they finished the chapter before this one.
+            var previous = FindPreviousChapter(chapter, CurrentLevels);
+            if (previous != null && PlayerPrefs.HasKey(EndMoneyKeyPrefix + previous.Id))
+                PlayerProfile.SetMoney(PlayerPrefs.GetInt(EndMoneyKeyPrefix + previous.Id));
 
             if (chapter != null)
             {
@@ -97,6 +106,7 @@ namespace MainMenu
             if (chapter == null) return;
 
             PlayerPrefs.SetInt(CompletedKeyPrefix + chapter.Id, 1);
+            PlayerPrefs.SetInt(EndMoneyKeyPrefix + chapter.Id, PlayerProfile.Money);
 
             var ids = LoadIds(CompletedListKey);
             if (!ids.Contains(chapter.Id))
@@ -119,6 +129,7 @@ namespace MainMenu
             foreach (var id in LoadIds(CompletedListKey))
             {
                 PlayerPrefs.DeleteKey(CompletedKeyPrefix + id);
+                PlayerPrefs.DeleteKey(EndMoneyKeyPrefix + id);
             }
 
             PlayerPrefs.DeleteKey(CompletedListKey);
@@ -152,6 +163,27 @@ namespace MainMenu
             }
 
             return false;
+        }
+
+        // The chapter right before this one, across all levels. Null for the very first chapter.
+        public static ChapterData FindPreviousChapter(ChapterData chapter, IReadOnlyList<LevelData> levels)
+        {
+            if (chapter == null || levels == null) return null;
+
+            ChapterData previous = null;
+            foreach (var level in levels)
+            {
+                if (level == null) continue;
+
+                foreach (var other in level.Chapters)
+                {
+                    if (other == null) continue;
+                    if (other == chapter) return previous;
+                    previous = other;
+                }
+            }
+
+            return null;
         }
 
         // A level is unlocked once any of its chapters is.

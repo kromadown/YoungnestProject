@@ -58,6 +58,7 @@ namespace Story
         private RectTransform _content, _header, _body;
         private HorizontalOrVerticalLayoutGroup _headerLayout;
         private GameObject _learnedHeader;
+        private GameObject _learnedUnderline;
         private ContentSizeFitter _learnedFitter;
         private RectTransform _tabs;
         private Button _choicesTab, _learnedTab;
@@ -80,6 +81,8 @@ namespace Story
             _headerLayout = _header.GetComponent<HorizontalOrVerticalLayoutGroup>();
             var learnedHeader = learnedSection.transform.Find("LearnedHeader");
             _learnedHeader = learnedHeader != null ? learnedHeader.gameObject : null;
+            var underline = learnedSection.transform.Find("LearnedUnderline");
+            _learnedUnderline = underline != null ? underline.gameObject : null;
 
             foreach (var r in new[]
                      {
@@ -129,6 +132,7 @@ namespace Story
             foreach (var pair in _landscapeRects) pair.Value.ApplyTo(pair.Key);
             if (_headerLayout != null) _headerLayout.enabled = true;
             if (_learnedHeader != null) _learnedHeader.SetActive(true);
+            if (_learnedUnderline != null) _learnedUnderline.SetActive(true);
             if (_tabs != null) _tabs.gameObject.SetActive(false);
             if (_stepButton != null) _stepButton.gameObject.SetActive(false);
 
@@ -170,7 +174,9 @@ namespace Story
             learned.anchoredPosition = Vector2.zero;
             learned.sizeDelta = new Vector2(0f, learned.sizeDelta.y);
             _learnedFitter.enabled = true;
+            // The tab already says "What You Learned", so the box's own title is hidden here.
             if (_learnedHeader != null) _learnedHeader.SetActive(false);
+            if (_learnedUnderline != null) _learnedUnderline.SetActive(false);
 
             choiceList.gameObject.SetActive(onChoices);
             learnedSection.SetActive(!onChoices && _hasGoals);

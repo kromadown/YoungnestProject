@@ -246,7 +246,7 @@ namespace MainMenu
             foreach (var goal in chapter.LearningGoals)
             {
                 var item = Instantiate(learnItemTemplate, learnListContent);
-                item.text = $"• {PlayerProfile.FillName(goal)}";
+                item.text = $"<color=#FF812F><b>•</b></color>  {PlayerProfile.FillName(goal)}";
                 item.gameObject.SetActive(true);
                 _spawnedLearnItems.Add(item.gameObject);
             }
