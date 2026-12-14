@@ -225,7 +225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!1 &203844586
 GameObject:
@@ -460,7 +460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!4 &343794723 stripped
 Transform:
@@ -1177,7 +1177,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!1001 &1132738313
 PrefabInstance:
@@ -1594,7 +1594,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!212 &1608685256 stripped
 SpriteRenderer:
@@ -1699,9 +1699,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a73eed28e475419daf3c3da078c2e8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
-  sortWith: {fileID: 1900000002}
+  sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 1
+  offset: 2
   precision: 100
 --- !u!60 &1853734430
 PolygonCollider2D:
@@ -2149,7 +2149,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!1001 &1924953077
 PrefabInstance:
@@ -2667,7 +2667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!1 &2090480639
 GameObject:
@@ -2775,7 +2775,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room.Rendering.YSort
   sortWith: {fileID: 1608685256}
   alsoBelow: []
-  offset: 0
+  offset: 1
   precision: 100
 --- !u!1001 &2744207347644340973
 PrefabInstance:
